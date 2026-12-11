@@ -1,0 +1,24 @@
+# Medidas en mm desde el lente hasta la superficie de trabajo.
+camara:
+  altura_mm: 620.0
+  altura_referencia_mm: 620.0
+  # Hoja carta vertical en captura_1796981131552484952.png, 640 x 480.
+  # Superior izquierda, superior derecha, inferior derecha, inferior izquierda.
+  esquinas_px:
+    - [211.18, 39.00]
+    - [504.65, 39.00]
+    - [496.09, 416.38]
+    - [209.10, 404.38]
+
+# Altura del plano observado sobre la mesa. Cero desactiva la compensación.
+altura_efectiva_mm:
+  codo: 0.0
+  tee: 0.0
+  union: 0.0
+
+# Solo se aplica con --robot. Medir antes de habilitar.
+robot:
+  medido: false
+  offset_x_mm: 0.0
+  offset_y_mm: 0.0
+  rotacion_deg: 0.0
