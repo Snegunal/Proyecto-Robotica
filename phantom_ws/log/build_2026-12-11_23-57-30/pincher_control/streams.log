@@ -1,0 +1,19 @@
+[2.635s] Invoking command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control': AMENT_PREFIX_PATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control:/opt/ros/lyrical DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description:/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build --no-deps symlink_data
+[3.389s] running develop
+[3.854s] running egg_info
+[3.902s] writing pincher_control.egg-info/PKG-INFO
+[3.904s] writing dependency_links to pincher_control.egg-info/dependency_links.txt
+[3.904s] writing entry points to pincher_control.egg-info/entry_points.txt
+[3.905s] writing requirements to pincher_control.egg-info/requires.txt
+[3.905s] writing top-level names to pincher_control.egg-info/top_level.txt
+[4.006s] reading manifest file 'pincher_control.egg-info/SOURCES.txt'
+[4.009s] writing manifest file 'pincher_control.egg-info/SOURCES.txt'
+[4.060s] running build_ext
+[4.060s] Creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages/pincher-control.egg-link (link to .)
+[4.061s] Installing control_servo script to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[4.062s] Installing pincher_gui script to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[4.062s] Installing scan_dynamixel script to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[4.063s] 
+[4.063s] Installed /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control
+[4.063s] running symlink_data
+[4.132s] Invoked command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control' returned '0': AMENT_PREFIX_PATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control:/opt/ros/lyrical DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description:/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build --no-deps symlink_data

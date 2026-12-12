@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+
+<!-- PhantomX Pincher con AX-12A (geometria del repo KIT), nombres de articulacion de la guia X100 -->
+<robot name="pincher_ax12a" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="use_meshes" default="true"/>
+
+  <!-- Pieza visual + union fija a su padre -->
+  <xacro:macro name="pieza" params="name mesh parent xyz:='0 0 0' rpy:='0 0 0'">
+    <joint name="${name}_fix" type="fixed">
+      <parent link="${parent}"/><child link="${name}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+    <xacro:malla name="${name}" mesh="${mesh}"/>
+  </xacro:macro>
+
+  <xacro:macro name="malla" params="name mesh">
+    <link name="${name}">
+      <visual><geometry>
+        <mesh filename="package://pincher_description/meshes/${mesh}.stl"/>
+      </geometry><material name="gris"><color rgba="0.3 0.3 0.3 1"/></material></visual>
+    </link>
+  </xacro:macro>
+
+  <!-- Pieza que gira: articulacion revoluta -->
+  <xacro:macro name="giro" params="joint name mesh parent axis lower upper xyz:='0 0 0' rpy:='0 0 0'">
+    <joint name="${joint}" type="revolute">
+      <parent link="${parent}"/><child link="${name}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${radians(lower)}" upper="${radians(upper)}" effort="1.5" velocity="2.0"/>
+    </joint>
+    <xacro:malla name="${name}" mesh="${mesh}"/>
+  </xacro:macro>
+
+  <link name="world"/>
+
+  <!-- Base: servo AX-12A (ID 1) -->
+  <xacro:pieza name="servo_waist" mesh="ax12" parent="baseFija_link" xyz="0.0003125 0 0.092" rpy="${pi/2} 0 ${pi/2}"/>
+  <xacro:giro joint="waist" name="link1" mesh="f3" parent="servo_waist" axis="0 0 -1" lower="-150" upper="150"
+              xyz="0 0.019 0" rpy="${-pi/2} ${pi/2} ${pi}"/>
+
+  <!-- Hombro (ID 2) -->
+  <xacro:pieza name="servo_shoulder" mesh="ax12" parent="link1" xyz="0 0 -0.035" rpy="0 ${pi} 0"/>
+  <xacro:giro joint="shoulder" name="link2" mesh="f4" parent="servo_shoulder" axis="0 1 0" lower="-120" upper="120"/>
+  <xacro:pieza name="f10_a1" mesh="f10" parent="link2" xyz="0 0 0.0545"/>
+  <xacro:pieza name="f10_a2" mesh="f10" parent="f10_a1" xyz="0 0 0.004"/>
+  <xacro:pieza name="f10_a3" mesh="f10" parent="f10_a2" xyz="0 0 0.004"/>
+  <xacro:pieza name="f3_a" mesh="f3" parent="f10_a3" xyz="0 0 0.002" rpy="0 ${pi} 0"/>
+
+  <!-- Codo (ID 3) -->
+  <xacro:pieza name="servo_elbow" mesh="ax12" parent="f3_a" xyz="0 0 -0.035" rpy="0 ${pi} 0"/>
+  <xacro:giro joint="elbow" name="link3" mesh="f4" parent="servo_elbow" axis="0 1 0" lower="-139" upper="139"/>
+  <xacro:pieza name="f10_b1" mesh="f10" parent="link3" xyz="0 0 0.0545"/>
+  <xacro:pieza name="f10_b2" mesh="f10" parent="f10_b1" xyz="0 0 0.004"/>
+  <xacro:pieza name="f10_b3" mesh="f10" parent="f10_b2" xyz="0 0 0.004"/>
+  <xacro:pieza name="f3_b" mesh="f3" parent="f10_b3" xyz="0 0 0.002" rpy="0 ${pi} 0"/>
+
+  <!-- Muneca (ID 4) -->
+  <xacro:pieza name="servo_wrist" mesh="ax12" parent="f3_b" xyz="0 0 -0.035" rpy="0 ${pi} 0"/>
+  <xacro:giro joint="wrist" name="link4" mesh="f2" parent="servo_wrist" axis="0 1 0" lower="-98" upper="103"/>
+  <xacro:pieza name="f3_c" mesh="f3" parent="link4" xyz="0 0 0.0265" rpy="0 ${pi} ${-pi}"/>
+
+  <!-- Pinza (ID 5) -->
+  <xacro:pieza name="servo_gripper" mesh="ax12" parent="f3_c" xyz="0 0 -0.019" rpy="${pi/2} ${pi} ${pi/2}"/>
+  <xacro:pieza name="gripper_base" mesh="gripper_base" parent="servo_gripper" xyz="0 0.019 0" rpy="${pi} 0 ${pi/2}"/>
+
+  <!-- Articulacion "gripper" que publica el controlador; los dedos la imitan -->
+  <link name="gripper_ref"/>
+  <joint name="gripper" type="revolute">
+    <parent link="gripper_base"/><child link="gripper_ref"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="${-pi/2}" upper="${pi/2}" effort="1.5" velocity="2.0"/>
+  </joint>
+
+  <xacro:macro name="dedo" params="n y p">
+    <joint name="finger${n}_joint" type="prismatic">
+      <parent link="gripper_base"/><child link="finger${n}"/>
+      <origin xyz="0.019 ${y} 0" rpy="${pi/2} ${p} ${pi/2}"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="0.001" upper="0.0158" effort="1.5" velocity="0.05"/>
+      <mimic joint="gripper" multiplier="${0.0074/(pi/2)}" offset="0.0084"/>
+    </joint>
+    <xacro:malla name="finger${n}" mesh="finger"/>
+  </xacro:macro>
+  <xacro:dedo n="1" y="0.0115" p="0"/>
+  <xacro:dedo n="2" y="-0.0115" p="${pi}"/>
+  <!-- ENTORNO_KIT -->
+  <link name="baseFija_link"><visual><origin xyz="0 0 0.009" rpy="-1.570796 0 -1.570796"/><geometry><mesh filename="package://pincher_description/meshes/ensambleBase_m.stl"/></geometry><material name="mat_baseFija_link"><color rgba="0.5 0.5 0.5 1"/></material></visual></link>
+  <joint name="baseFija_link_fix" type="fixed"><parent link="world"/><child link="baseFija_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="soporteCamara_link"><visual><origin xyz="0 0 0" rpy="-1.570796 0 -1.570796"/><geometry><mesh filename="package://pincher_description/meshes/ensambleSoporteC270Webcam_m.stl"/></geometry><material name="mat_soporteCamara_link"><color rgba="0.5 0 0.5 1"/></material></visual></link>
+  <joint name="soporteCamara_link_fix" type="fixed"><parent link="baseFija_link"/><child link="soporteCamara_link"/><origin xyz="0.26025 0 0.014" rpy="0 0 0"/></joint>
+  <link name="caseBaseRobot_link"><visual><origin xyz="0 0 0" rpy="1.570796 0 1.570796"/><geometry><mesh filename="package://pincher_description/meshes/ensambleBaseBrazo_m.stl"/></geometry><material name="mat_caseBaseRobot_link"><color rgba="0.1 0.1 0.1 1"/></material></visual></link>
+  <joint name="caseBaseRobot_link_fix" type="fixed"><parent link="baseFija_link"/><child link="caseBaseRobot_link"/><origin xyz="0 0 0.052" rpy="0 0 0"/></joint>
+  <link name="zonaRecoleccion_link"><visual><origin xyz="0 0 0" rpy="3.141593 0 0"/><geometry><mesh filename="package://pincher_description/meshes/zonaCircular146mm.stl" scale="0.001 0.001 0.001"/></geometry><material name="mat_zonaRecoleccion_link"><color rgba="1 1 1 1"/></material></visual></link>
+  <joint name="zonaRecoleccion_link_fix" type="fixed"><parent link="baseFija_link"/><child link="zonaRecoleccion_link"/><origin xyz="0.096 0 0.015" rpy="0 0 0"/></joint>
+  <link name="airpump_link"><visual><origin xyz="0 0 0" rpy="0 0 -1.570796"/><geometry><mesh filename="package://pincher_description/meshes/ensambleAirpump_m.stl"/></geometry><material name="mat_airpump_link"><color rgba="0.1 0.1 0.1 1"/></material></visual></link>
+  <joint name="airpump_link_fix" type="fixed"><parent link="baseFija_link"/><child link="airpump_link"/><origin xyz="0 0 0.009" rpy="0 0 0"/></joint>
+  <link name="canecaIzquierda_link"><visual><origin xyz="0 0 0.003" rpy="-1.570796 0 -1.570796"/><geometry><mesh filename="package://pincher_description/meshes/canecaRojo_m.stl"/></geometry><material name="mat_canecaIzquierda_link"><color rgba="1 0 0 1"/></material></visual></link>
+  <joint name="canecaIzquierda_link_fix" type="fixed"><parent link="baseFija_link"/><child link="canecaIzquierda_link"/><origin xyz="-0.0135 0.12775 0.016" rpy="0 0 0"/></joint>
+  <link name="canecaDerecha_link"><visual><origin xyz="0 0 0.003" rpy="-1.570796 0 1.570796"/><geometry><mesh filename="package://pincher_description/meshes/canecaAmarilla_m.stl"/></geometry><material name="mat_canecaDerecha_link"><color rgba="1 1 0 1"/></material></visual></link>
+  <joint name="canecaDerecha_link_fix" type="fixed"><parent link="baseFija_link"/><child link="canecaDerecha_link"/><origin xyz="-0.0135 -0.12775 0.016" rpy="0 0 0"/></joint>
+  <link name="canecaFrontalDerecha_link"><visual><origin xyz="0 0 0.003" rpy="-1.570796 0 2.696534"/><geometry><mesh filename="package://pincher_description/meshes/canecaAzul_m.stl"/></geometry><material name="mat_canecaFrontalDerecha_link"><color rgba="0 0 1 1"/></material></visual></link>
+  <joint name="canecaFrontalDerecha_link_fix" type="fixed"><parent link="baseFija_link"/><child link="canecaFrontalDerecha_link"/><origin xyz="0.193976 -0.092522 0.016" rpy="0 0 0"/></joint>
+  <link name="canecaFrontalIzquierda_link"><visual><origin xyz="0 0 0.003" rpy="-1.570796 0 3.586652"/><geometry><mesh filename="package://pincher_description/meshes/canecaVerde_m.stl"/></geometry><material name="mat_canecaFrontalIzquierda_link"><color rgba="0 1 0 1"/></material></visual></link>
+  <joint name="canecaFrontalIzquierda_link_fix" type="fixed"><parent link="baseFija_link"/><child link="canecaFrontalIzquierda_link"/><origin xyz="0.193976 0.092522 0.016" rpy="0 0 0"/></joint>
+  <link name="raspberry_link"><visual><origin xyz="0 0 0" rpy="-1.570796 0 3.141593"/><geometry><mesh filename="package://pincher_description/meshes/ensambleRaspberrypi_m.stl"/></geometry><material name="mat_raspberry_link"><color rgba="1 0.5 0 1"/></material></visual></link>
+  <joint name="raspberry_link_fix" type="fixed"><parent link="baseFija_link"/><child link="raspberry_link"/><origin xyz="0.33 0.1425 0.0435" rpy="0 0 0"/></joint>
+  <link name="multitoma_link"><visual><origin xyz="0.28225 -0.1515 0.0365" rpy="0 0 1.570796"/><geometry><mesh filename="package://pincher_description/meshes/ensambleMultitoma_m.stl"/></geometry><material name="mat_multitoma_link"><color rgba="1 1 0 1"/></material></visual></link>
+  <joint name="multitoma_link_fix" type="fixed"><parent link="baseFija_link"/><child link="multitoma_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="arbotix_link"><visual><origin xyz="0.347969 0.119301 0.054428" rpy="0 0 0"/><geometry><mesh filename="package://pincher_description/meshes/ensambleArbotix_m.stl"/></geometry><material name="mat_arbotix_link"><color rgba="0.2 0.2 0.2 1"/></material></visual></link>
+  <joint name="arbotix_link_fix" type="fixed"><parent link="baseFija_link"/><child link="arbotix_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <!-- Marcos para comparar con la cinematica directa DH -->
+  <link name="dh_base"/>
+  <joint name="dh_base_fix" type="fixed">
+    <parent link="baseFija_link"/><child link="dh_base"/>
+    <origin xyz="0.0003125 0 0.10183" rpy="0 0 0"/>
+  </joint>
+  <link name="tool"/>
+  <joint name="tool_fix" type="fixed">
+    <parent link="gripper_base"/><child link="tool"/>
+    <origin xyz="0.00904 0 0" rpy="0 1.5708 0"/>
+  </joint>
+</robot>

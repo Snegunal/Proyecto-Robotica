@@ -1,0 +1,34 @@
+[0.575s] Invoking command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/src/pincher_control': AMENT_PREFIX_PATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control:/opt/ros/lyrical DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description:/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/pincher_control build --build-base /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build install --record /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/install.log --install-scripts $base/lib/pincher_control --single-version-externally-managed install_data
+[0.785s] running egg_info
+[0.799s] writing ../../build/pincher_control/pincher_control.egg-info/PKG-INFO
+[0.800s] writing dependency_links to ../../build/pincher_control/pincher_control.egg-info/dependency_links.txt
+[0.800s] writing entry points to ../../build/pincher_control/pincher_control.egg-info/entry_points.txt
+[0.800s] writing requirements to ../../build/pincher_control/pincher_control.egg-info/requires.txt
+[0.800s] writing top-level names to ../../build/pincher_control/pincher_control.egg-info/top_level.txt
+[0.833s] reading manifest file '../../build/pincher_control/pincher_control.egg-info/SOURCES.txt'
+[0.834s] writing manifest file '../../build/pincher_control/pincher_control.egg-info/SOURCES.txt'
+[0.834s] running build
+[0.834s] running build_py
+[0.835s] copying pincher_control/dynamixel_profiles.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build/lib/pincher_control
+[0.835s] copying pincher_control/control_servo.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build/lib/pincher_control
+[0.835s] copying pincher_control/__init__.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build/lib/pincher_control
+[0.835s] copying pincher_control/pincher_gui.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build/lib/pincher_control
+[0.835s] copying pincher_control/scan_dynamixel.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build/lib/pincher_control
+[0.835s] copying pincher_control/py.typed -> /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build/lib/pincher_control
+[0.835s] running install
+[0.839s] running install_lib
+[0.854s] running install_data
+[0.855s] copying resource/pincher_control -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/share/ament_index/resource_index/packages
+[0.855s] copying package.xml -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control
+[0.855s] copying launch/pincher_system.launch.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/launch
+[0.855s] copying config/ax12a.yaml -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/config
+[0.855s] copying config/xl430.yaml -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/config
+[0.855s] running install_egg_info
+[0.871s] removing '/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages/pincher_control-0.0.0-py3.14.egg-info' (and everything under it)
+[0.871s] Copying ../../build/pincher_control/pincher_control.egg-info to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages/pincher_control-0.0.0-py3.14.egg-info
+[0.873s] running install_scripts
+[0.955s] Installing control_servo script to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[0.955s] Installing pincher_gui script to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[0.956s] Installing scan_dynamixel script to /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[0.956s] writing list of installed files to '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/install.log'
+[0.983s] Invoked command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/src/pincher_control' returned '0': AMENT_PREFIX_PATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control:/opt/ros/lyrical DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description:/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/pincher_control build --build-base /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/build install --record /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_control/install.log --install-scripts $base/lib/pincher_control --single-version-externally-managed install_data

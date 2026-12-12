@@ -1,0 +1,15 @@
+[2.532s] Invoking command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build --no-deps symlink_data
+[3.256s] running develop
+[3.696s] running egg_info
+[3.743s] writing pincher_description.egg-info/PKG-INFO
+[3.744s] writing dependency_links to pincher_description.egg-info/dependency_links.txt
+[3.745s] writing requirements to pincher_description.egg-info/requires.txt
+[3.745s] writing top-level names to pincher_description.egg-info/top_level.txt
+[3.846s] reading manifest file 'pincher_description.egg-info/SOURCES.txt'
+[3.850s] writing manifest file 'pincher_description.egg-info/SOURCES.txt'
+[3.905s] running build_ext
+[3.905s] Creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages/pincher-description.egg-link (link to .)
+[3.907s] 
+[3.907s] Installed /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description
+[3.907s] running symlink_data
+[3.992s] Invoked command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build --no-deps symlink_data

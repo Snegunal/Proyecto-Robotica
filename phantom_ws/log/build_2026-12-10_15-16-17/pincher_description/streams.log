@@ -1,0 +1,32 @@
+[0.870s] Invoking command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build --no-deps symlink_data
+[1.101s] running develop
+[1.239s] running egg_info
+[1.254s] writing pincher_description.egg-info/PKG-INFO
+[1.254s] writing dependency_links to pincher_description.egg-info/dependency_links.txt
+[1.255s] writing requirements to pincher_description.egg-info/requires.txt
+[1.255s] writing top-level names to pincher_description.egg-info/top_level.txt
+[1.291s] reading manifest file 'pincher_description.egg-info/SOURCES.txt'
+[1.292s] writing manifest file 'pincher_description.egg-info/SOURCES.txt'
+[1.308s] running build_ext
+[1.308s] Creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages/pincher-description.egg-link (link to .)
+[1.311s] error: [Errno 17] File exists: '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/rviz/pincher.rviz' -> '/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/rviz/pincher.rviz'
+[1.311s] 
+[1.312s] Installed /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description
+[1.312s] running symlink_data
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/urdf/robot_px100.xacro -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ax12.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/finger.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ax12.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/gripper_base.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f4.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f2.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/gripper_base.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f2.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f3.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f10.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f10.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f3.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/finger.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f4.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[1.312s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/rviz/pincher.rviz -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/rviz
+[1.341s] Invoked command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build --no-deps symlink_data

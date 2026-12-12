@@ -1,0 +1,109 @@
+[0.000000] (-) TimerEvent: {}
+[0.000286] (-) JobUnselected: {'identifier': 'pincher_control'}
+[0.000439] (pincher_description) JobQueued: {'identifier': 'pincher_description', 'dependencies': OrderedDict()}
+[0.000537] (pincher_description) JobStarted: {'identifier': 'pincher_description'}
+[0.098262] (-) TimerEvent: {}
+[0.198671] (-) TimerEvent: {}
+[0.299099] (-) TimerEvent: {}
+[0.399540] (-) TimerEvent: {}
+[0.499944] (-) TimerEvent: {}
+[0.600336] (-) TimerEvent: {}
+[0.700691] (-) TimerEvent: {}
+[0.801128] (-) TimerEvent: {}
+[0.901549] (-) TimerEvent: {}
+[1.001907] (-) TimerEvent: {}
+[1.102235] (-) TimerEvent: {}
+[1.202596] (-) TimerEvent: {}
+[1.302955] (-) TimerEvent: {}
+[1.403312] (-) TimerEvent: {}
+[1.503678] (-) TimerEvent: {}
+[1.604047] (-) TimerEvent: {}
+[1.704465] (-) TimerEvent: {}
+[1.804865] (-) TimerEvent: {}
+[1.905140] (-) TimerEvent: {}
+[2.005541] (-) TimerEvent: {}
+[2.105943] (-) TimerEvent: {}
+[2.206313] (-) TimerEvent: {}
+[2.306676] (-) TimerEvent: {}
+[2.407023] (-) TimerEvent: {}
+[2.507405] (-) TimerEvent: {}
+[2.544830] (pincher_description) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build', '--no-deps', 'symlink_data'], 'cwd': '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description', 'env': OrderedDict({'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'XDG_ACTIVATION_TOKEN': '3fc35b01-4c6f-46b7-91b1-9dc9c6eb0609', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'emmanuelbm', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/lyrical/opt/gz_math_vendor/lib:/opt/ros/lyrical/opt/gz_utils_vendor/lib:/opt/ros/lyrical/opt/rviz_ogre_vendor/lib:/opt/ros/lyrical/lib/x86_64-linux-gnu:/opt/ros/lyrical/opt/gz_cmake_vendor/lib:/opt/ros/lyrical/lib', 'HOME': '/home/emmanuelbm', 'OLDPWD': '/home/emmanuelbm/ros2_lyrical/phantom_ws', 'DESKTOP_SESSION': 'ubuntu', 'IM_CONFIG_ENTRY': 'profile', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/terminator.desktop', 'ROS_PYTHON_VERSION': '3', 'GTK_MODULES': 'gail:atk-bridge', 'MANAGERPID': '3915', 'SYSTEMD_EXEC_PID': '4450', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'TERMINATOR_DBUS_NAME': 'net.tenshu.Terminator25ef4b219e3b005583550f2b0f9f990c3', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '6843', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'lyrical', 'LOGNAME': 'emmanuelbm', 'MANAGERPIDFDID': '16751', 'JOURNAL_STREAM': '10:36911', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@ubuntu.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'emmanuelbm', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/lyrical/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'INVOCATION_ID': 'e807568ab1e546a799f618d7bd0910f1', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': 'unix:/tmp/.X11-unix/X1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'TERMINATOR_DBUS_PATH': '/net/tenshu/Terminator2', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.C83RZ3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.swp=00;90:*.tmp=00;90:*.dpkg-dist=00;90:*.dpkg-old=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:', 'SSH_AUTH_SOCK': '/run/user/1000/gcr/ssh', 'AMENT_PREFIX_PATH': '/opt/ros/lyrical', 'SHELL': '/bin/bash', 'TERMINATOR_UUID': 'urn:uuid:d57b8626-4e00-4889-a6e4-2fdaebb2a877', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'GPG_AGENT_INFO': '/run/user/1000/gnupg/S.gpg-agent:0:1', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'XDG_SESSION_EXTRA_DEVICE_ACCESS': 'render:accel', 'PYTHONPATH': '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages', 'COLCON': '1', 'QT_IM_MODULES': 'wayland;ibus', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '8400', 'CMAKE_PREFIX_PATH': '/opt/ros/lyrical/opt/gz_math_vendor:/opt/ros/lyrical/opt/gz_utils_vendor:/opt/ros/lyrical/opt/gz_cmake_vendor'}), 'shell': False}
+[2.607544] (-) TimerEvent: {}
+[2.707884] (-) TimerEvent: {}
+[2.808247] (-) TimerEvent: {}
+[2.908624] (-) TimerEvent: {}
+[3.009004] (-) TimerEvent: {}
+[3.109316] (-) TimerEvent: {}
+[3.209655] (-) TimerEvent: {}
+[3.263000] (pincher_description) StdoutLine: {'line': b'running develop\n'}
+[3.309783] (-) TimerEvent: {}
+[3.410088] (-) TimerEvent: {}
+[3.510443] (-) TimerEvent: {}
+[3.610718] (-) TimerEvent: {}
+[3.699960] (pincher_description) StdoutLine: {'line': b'running egg_info\n'}
+[3.710842] (-) TimerEvent: {}
+[3.747292] (pincher_description) StdoutLine: {'line': b'creating pincher_description.egg-info\n'}
+[3.747647] (pincher_description) StdoutLine: {'line': b'writing pincher_description.egg-info/PKG-INFO\n'}
+[3.748631] (pincher_description) StdoutLine: {'line': b'writing dependency_links to pincher_description.egg-info/dependency_links.txt\n'}
+[3.749237] (pincher_description) StdoutLine: {'line': b'writing requirements to pincher_description.egg-info/requires.txt\n'}
+[3.749569] (pincher_description) StdoutLine: {'line': b'writing top-level names to pincher_description.egg-info/top_level.txt\n'}
+[3.749898] (pincher_description) StdoutLine: {'line': b"writing manifest file 'pincher_description.egg-info/SOURCES.txt'\n"}
+[3.810967] (-) TimerEvent: {}
+[3.846463] (pincher_description) StdoutLine: {'line': b"reading manifest file 'pincher_description.egg-info/SOURCES.txt'\n"}
+[3.848719] (pincher_description) StdoutLine: {'line': b"writing manifest file 'pincher_description.egg-info/SOURCES.txt'\n"}
+[3.896718] (pincher_description) StdoutLine: {'line': b'running build_ext\n'}
+[3.897072] (pincher_description) StdoutLine: {'line': b'Creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages/pincher-description.egg-link (link to .)\n'}
+[3.898241] (pincher_description) StdoutLine: {'line': b'\n'}
+[3.898495] (pincher_description) StdoutLine: {'line': b'Installed /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description\n'}
+[3.898754] (pincher_description) StdoutLine: {'line': b'running symlink_data\n'}
+[3.898898] (pincher_description) StdoutLine: {'line': b'creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/ament_index/resource_index/packages\n'}
+[3.899241] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/resource/pincher_description -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/ament_index/resource_index/packages\n'}
+[3.899666] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/package.xml -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description\n'}
+[3.899952] (pincher_description) StdoutLine: {'line': b'creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf\n'}
+[3.900289] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/urdf/robot.xacro -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf\n'}
+[3.900745] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/urdf/robot_px100.xacro -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf\n'}
+[3.900974] (pincher_description) StdoutLine: {'line': b'creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.901267] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_1_base.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.901486] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ax12.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.901753] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/finger.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.901906] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_8_gripper_finger.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.902109] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleSoporteC270Webcam_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.902318] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/zonaCircular146mm.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.902560] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_7_gripper_bar.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.902761] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ax12.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.902959] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/gripper_base.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.903140] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/canecaAmarilla_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.903477] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f4.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.903821] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleBaseBrazo_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.904089] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f2.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.904294] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleMultitoma_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.904491] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/gripper_base.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.904667] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f2.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.904849] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/canecaVerde_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.905029] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_2_shoulder.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.905246] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_3_upper_arm.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.905460] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f3.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.905706] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_6_gripper_prop.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.905976] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/canastilla.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.906231] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleArbotix_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.906450] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/canecaRojo_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.906730] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleAirpump_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.906931] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f10.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.907141] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f10.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.907380] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f3.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.907642] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/finger.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.907842] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleBase_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.908053] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_5_gripper.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.908262] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/px100_4_forearm.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.908502] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ensambleRaspberrypi_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.908729] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/f4.dae -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.908942] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/canecaAzul_m.stl -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes\n'}
+[3.909165] (pincher_description) StdoutLine: {'line': b'creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/rviz\n'}
+[3.909412] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/rviz/pincher.rviz -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/rviz\n'}
+[3.909629] (pincher_description) StdoutLine: {'line': b'creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/launch\n'}
+[3.909846] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/launch/display_gui.launch.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/launch\n'}
+[3.910059] (pincher_description) StdoutLine: {'line': b'symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/launch/display.launch.py -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/launch\n'}
+[3.911032] (-) TimerEvent: {}
+[3.974227] (pincher_description) CommandEnded: {'returncode': 0}
+[4.000663] (pincher_description) JobEnded: {'identifier': 'pincher_description', 'rc': 0}
+[4.002113] (-) EventReactorShutdown: {}

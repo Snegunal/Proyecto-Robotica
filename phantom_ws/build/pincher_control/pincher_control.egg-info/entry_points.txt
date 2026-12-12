@@ -1,0 +1,4 @@
+[console_scripts]
+control_servo = pincher_control.control_servo:main
+pincher_gui = pincher_control.pincher_gui:main
+scan_dynamixel = pincher_control.scan_dynamixel:main

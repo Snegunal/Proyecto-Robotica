@@ -1,0 +1,19 @@
+[0.983s] Invoking command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build --no-deps symlink_data --force
+[1.216s] running develop
+[1.351s] running egg_info
+[1.365s] writing pincher_description.egg-info/PKG-INFO
+[1.365s] writing dependency_links to pincher_description.egg-info/dependency_links.txt
+[1.366s] writing requirements to pincher_description.egg-info/requires.txt
+[1.366s] writing top-level names to pincher_description.egg-info/top_level.txt
+[1.397s] reading manifest file 'pincher_description.egg-info/SOURCES.txt'
+[1.399s] writing manifest file 'pincher_description.egg-info/SOURCES.txt'
+[1.417s] running build_ext
+[1.417s] Creating /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages/pincher-description.egg-link (link to .)
+[1.418s] 
+[1.418s] Installed /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description
+[1.419s] running symlink_data
+[1.419s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/resource/pincher_description -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/ament_index/resource_index/packages
+[1.419s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/package.xml -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description
+[1.419s] symbolically linking /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/urdf/robot.xacro -> /home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf
+[1.419s] error: [Errno 2] No such file or directory: '/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf/robot_px100.xacro'
+[1.451s] Invoked command in '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/build --no-deps symlink_data --force

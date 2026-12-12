@@ -1,0 +1,1 @@
+error: [Errno 17] File exists: '/home/emmanuelbm/ros2_lyrical/phantom_ws/build/pincher_description/meshes/ax12.stl' -> '/home/emmanuelbm/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes/ax12.stl'
