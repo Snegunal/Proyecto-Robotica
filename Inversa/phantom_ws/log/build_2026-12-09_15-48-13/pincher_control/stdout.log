@@ -1,0 +1,22 @@
+running develop
+running egg_info
+writing pincher_control.egg-info/PKG-INFO
+writing dependency_links to pincher_control.egg-info/dependency_links.txt
+writing entry points to pincher_control.egg-info/entry_points.txt
+writing requirements to pincher_control.egg-info/requires.txt
+writing top-level names to pincher_control.egg-info/top_level.txt
+reading manifest file 'pincher_control.egg-info/SOURCES.txt'
+writing manifest file 'pincher_control.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages/pincher-control.egg-link (link to .)
+Installing control_servo script to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+Installing pincher_gui script to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+Installing scan_dynamixel script to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+
+Installed /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control
+running symlink_data
+symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/resource/pincher_control -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/ament_index/resource_index/packages
+symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/package.xml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control
+symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/launch/pincher_system.launch.py -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/launch
+symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/config/ax12a.yaml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/config
+symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/config/xl430.yaml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/config

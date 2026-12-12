@@ -1,0 +1,1 @@
+/home/extra7_2004/ros2_lyrical/phantom_ws/build/phantomx_pincher_description/ament_cmake_core/phantomx_pincher_descriptionConfig-version.cmake

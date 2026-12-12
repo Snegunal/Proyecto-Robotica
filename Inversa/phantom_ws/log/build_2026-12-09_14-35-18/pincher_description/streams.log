@@ -1,0 +1,35 @@
+[0.546s] Invoking command in '/home/extra7_2004/ros2_lyrical/phantom_ws/src/pincher_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/pincher_description build --build-base /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/build install --record /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/install.log --install-scripts $base/lib/pincher_description --single-version-externally-managed install_data
+[0.699s] running egg_info
+[0.713s] writing ../../build/pincher_description/pincher_description.egg-info/PKG-INFO
+[0.713s] writing dependency_links to ../../build/pincher_description/pincher_description.egg-info/dependency_links.txt
+[0.713s] writing requirements to ../../build/pincher_description/pincher_description.egg-info/requires.txt
+[0.714s] writing top-level names to ../../build/pincher_description/pincher_description.egg-info/top_level.txt
+[0.736s] reading manifest file '../../build/pincher_description/pincher_description.egg-info/SOURCES.txt'
+[0.737s] writing manifest file '../../build/pincher_description/pincher_description.egg-info/SOURCES.txt'
+[0.737s] running build
+[0.737s] running build_py
+[0.738s] copying pincher_description/__init__.py -> /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/build/lib/pincher_description
+[0.738s] copying pincher_description/py.typed -> /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/build/lib/pincher_description
+[0.738s] running install
+[0.741s] running install_lib
+[0.751s] running install_data
+[0.751s] copying resource/pincher_description -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/ament_index/resource_index/packages
+[0.751s] copying package.xml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description
+[0.751s] copying urdf/robot.xacro -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/urdf
+[0.752s] copying meshes/px100_2_shoulder.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.752s] copying meshes/px100_7_gripper_bar.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.753s] copying meshes/px100_3_upper_arm.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.753s] copying meshes/px100_8_gripper_finger.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.753s] copying meshes/px100_6_gripper_prop.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.754s] copying meshes/px100_4_forearm.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.754s] copying meshes/px100_5_gripper.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.755s] copying meshes/px100_1_base.stl -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/meshes
+[0.755s] copying rviz/pincher.rviz -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/rviz
+[0.755s] copying launch/display.launch.py -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/launch
+[0.755s] copying launch/display_gui.launch.py -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/share/pincher_description/launch
+[0.755s] running install_egg_info
+[0.766s] removing '/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages/pincher_description-0.0.0-py3.14.egg-info' (and everything under it)
+[0.766s] Copying ../../build/pincher_description/pincher_description.egg-info to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages/pincher_description-0.0.0-py3.14.egg-info
+[0.767s] running install_scripts
+[0.829s] writing list of installed files to '/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/install.log'
+[0.866s] Invoked command in '/home/extra7_2004/ros2_lyrical/phantom_ws/src/pincher_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/pincher_description build --build-base /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/build install --record /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_description/install.log --install-scripts $base/lib/pincher_description --single-version-externally-managed install_data

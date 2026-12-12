@@ -1,0 +1,24 @@
+[0.719s] Invoking command in '/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control': AMENT_PREFIX_PATH=/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description:${AMENT_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/build --no-deps symlink_data --force
+[0.879s] running develop
+[0.962s] running egg_info
+[0.970s] writing pincher_control.egg-info/PKG-INFO
+[0.970s] writing dependency_links to pincher_control.egg-info/dependency_links.txt
+[0.970s] writing entry points to pincher_control.egg-info/entry_points.txt
+[0.971s] writing requirements to pincher_control.egg-info/requires.txt
+[0.971s] writing top-level names to pincher_control.egg-info/top_level.txt
+[0.988s] reading manifest file 'pincher_control.egg-info/SOURCES.txt'
+[0.989s] writing manifest file 'pincher_control.egg-info/SOURCES.txt'
+[0.998s] running build_ext
+[0.998s] Creating /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages/pincher-control.egg-link (link to .)
+[0.998s] Installing control_servo script to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[0.998s] Installing pincher_gui script to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[0.998s] Installing scan_dynamixel script to /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/pincher_control
+[0.998s] 
+[0.999s] Installed /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control
+[0.999s] running symlink_data
+[0.999s] symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/resource/pincher_control -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/ament_index/resource_index/packages
+[0.999s] symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/package.xml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control
+[0.999s] symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/launch/pincher_system.launch.py -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/launch
+[0.999s] symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/config/ax12a.yaml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/config
+[0.999s] symbolically linking /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/config/xl430.yaml -> /home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/share/pincher_control/config
+[1.027s] Invoked command in '/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control' returned '0': AMENT_PREFIX_PATH=/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description:${AMENT_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_control/lib/python3.14/site-packages:/home/extra7_2004/ros2_lyrical/phantom_ws/install/pincher_description/lib/python3.14/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/extra7_2004/ros2_lyrical/phantom_ws/build/pincher_control/build --no-deps symlink_data --force

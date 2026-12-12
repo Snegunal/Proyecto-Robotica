@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_files("/home/extra7_2004/ros2_lyrical/phantom_ws/src/phantomx_pincher_description" FILES "/home/extra7_2004/ros2_lyrical/phantom_ws/build/phantomx_pincher_description/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/phantomx_pincher_description/environment")
