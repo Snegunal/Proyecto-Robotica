@@ -1,5 +1,7 @@
 # Visión del Pincher P1 · Etapa 1
 
+Para ejecutar el sistema completo y ver el estado actual, consulta el [README del proyecto](../README.md). Las instrucciones de hoja carta y de `link0` describen el montaje anterior. Para operar con la ventosa usa el [montaje de 655 mm](#montaje-final-con-tablero-de-99-mm), que publica en `baseFija_link`.
+
 El nodo Python reconoce codos de 90°, tees y uniones de PVC de ½ pulgada por la forma de su contorno. Recibe imágenes de una Logitech USB, marca una referencia interior y devuelve todas las observaciones del cuadro. La pinza necesita validación adicional de orientación, altura, contacto y alcance.
 
 ## Instalación
@@ -149,7 +151,7 @@ Entrada **/image_raw**, tipo `sensor_msgs/msg/Image`, QoS de sensores. Salida **
 ```
 
 - **estado** admite detecciones, sin_piezas o sin_imagen tras más de dos segundos sin cuadros. En los últimos dos casos se envía una lista vacía. Descarta observaciones anteriores si se pierde la cámara o se interrumpe la recepción.
-- **marco_xy** admite null, centro_imagen_provisional o link0. Para integración con el brazo comprueba link0, detección reciente, clase conocida, postura acostada, requiere_reorientacion en false y xy_mm válido. Confirma además alcance y condiciones de agarre.
+- **marco_xy** admite null, centro_imagen_provisional, link0 o baseFija_link. El script actual de movimiento exige baseFija_link, detección reciente, clase conocida, postura acostada, requiere_reorientacion en false y xy_mm válido. Confirma además alcance y condiciones de agarre.
 - **clase** puede ser codo, tee, union, incierta o sin_modelos. **xy_mm** es null sin calibración, fuera del cuadrilátero, con clase dudosa o con la unión de pie. En este último caso postura es de_pie y requiere_reorientacion es true.
 - **piezas** describe el cuadro actual. El orden puede cambiar entre imágenes. Contar cada mensaje como una pieza nueva duplicaría el inventario.
 
@@ -194,3 +196,69 @@ Con 60 mm de aproximación sobre el círculo, el objetivo inicial es Z = 66 mm. 
 `--aproximacion-mm`. La inclinación geométrica inicial es 180°, ajustable con
 `--phi-deg`. Si los límites impiden resolver el objetivo, prueba una posición
 distinta y comprueba los límites y ceros reales antes de considerar cambios.
+
+
+Para observar una aproximación geométrica aunque exceda los límites, ejecuta
+`python3 aproximar_union.py --ver-recorrido`. Se abre una ventana nueva de RViz
+con **Fixed Frame** en `world` y el modelo animado ya configurado.
+Si solo están activos la cámara y el detector, usa
+`python3 aproximar_union.py --ver-recorrido --desde-cero` para animar desde
+cero grados sin depender de `/joint_states`. La vista
+previa publica sus propias articulaciones y sus nombres de marcos ya vienen en
+el URDF. El marcador opcional se publica en `/pincher/recorrido_preview`.
+
+Para ejecutar una consigna válida por la vía normal del controlador, usa
+`python3 aproximar_union.py` sin opciones. Si imprime un comando para
+`/pincher/command`, úsalo únicamente con `use_hardware:=false`. En ese caso,
+usa el RobotModel original y conserva `world`.
+
+### Modelo con ventosa
+
+La vista previa usa el modelo con ventosa. En el lanzamiento normal del Pincher,
+actívala con `use_suction_cup:=true`. El URDF incorpora el acople y la ventosa
+del modelo de Inversa y expone el contacto como `suction_tcp`. Conserva la
+referencia histórica `tool` para la pinza de dos dedos. La aproximación ya
+apunta a `suction_tcp` con un desplazamiento nominal de 148,75 mm axial y
+−20 mm radial desde la muñeca. Verifica el centro de contacto en el montaje
+físico antes de usar la aproximación para el agarre por vacío.
+El URDF y la vista previa no controlan la bomba.
+
+Para disparar una sola aproximación en la vista previa, usa
+`python3 aproximar_union.py --ver-recorrido --desde-cero --con-tecla`.
+Pulsa Enter en la terminal del script. Este espera una detección después de
+la tecla, abre RViz y mantiene la postura final. Para volver a probar, cierra
+esa vista previa y ejecuta de nuevo el comando.
+
+
+### Ensayar la aproximación vertical en RViz
+
+Con cámara, detector y estado articular en `ROS_DOMAIN_ID=23`, ejecuta
+`python3 aproximar_union.py --ensayo-real`. RViz abre con la postura
+reportada por el brazo. Cuando veas el modelo, pulsa Enter en la terminal.
+La aplicación toma otra detección y ensaya la aproximación a Z = 66 mm con
+phi = 180°. Si hay solución geométrica fuera de límites, la anima e imprime
+las articulaciones que exceden sus rangos. Esta prueba no mueve el brazo.
+Después de revisar la trayectoria completa en RViz, cierra la vista previa.
+Conserva la pieza y la postura inicial. Ejecuta `python3 aproximar_union.py
+--robot-real` en el dominio 23 y pulsa Enter con el área despejada.
+El controlador debe confirmar velocidad DYNAMIXEL 20 en los cinco motores.
+Se envían pasos de hasta 5° y se esperan tres lecturas consecutivas en un
+margen de 2° antes del siguiente paso. Los puntos intermedios de la subida
+admiten 3° y dos lecturas consecutivas. El último punto conserva 2° y tres
+lecturas. Si un tramo falla, se dejan de enviar
+comandos. El primer Enter lleva a Z = 66 mm con phi = 180°. El segundo
+baja 15 mm a Z = 51 mm con la misma inclinación. El tercero pide subir
+150 mm a Z = 201 mm con X, Y fijos e inclinación variable. El programa
+comprueba todos los tramos de la subida antes de enviar el primero. La prueba
+no acciona la bomba.
+
+
+### Seleccionar una tee o un codo
+
+Coloca una sola tee acostada, comprueba que visión publique la clase `tee`
+con coordenadas en milímetros. El objetivo se coloca en el centro del ramal perpendicular a la barra principal. Usa `--pieza tee` junto con `--ensayo-real`
+o `--robot-real`. Para un codo acostado usa `--pieza codo`. Al omitir
+`--pieza`, el script selecciona una unión.
+La altura se sigue midiendo desde la superficie verde. Se debe confirmar
+que el punto que estima la visión cae en una superficie adecuada para la
+ventosa antes de usarlo como punto de agarre.

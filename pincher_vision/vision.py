@@ -91,6 +91,45 @@ def punto_interior(curva):
     return int(columnas[i] + x - 1), int(filas[i] + y - 1)
 
 
+def centro_ramal_tee(curva):
+    """Localiza el centro del tubo perpendicular al tramo recto de la tee."""
+    _, _, angulo = cv2.minAreaRect(curva)
+    mascara = silueta(curva)
+    origen, radio = cv2.minEnclosingCircle(curva)
+    mejor = None
+    for giro in (angulo, angulo + 90):
+        rotacion = cv2.getRotationMatrix2D((32, 32), giro, 1)
+        plana = cv2.warpAffine(mascara, rotacion, (65, 65), flags=cv2.INTER_NEAREST)
+        anchos = plana.sum(axis=1)
+        filas = np.flatnonzero(anchos >= 0.85 * anchos.max())
+        bandas = np.split(filas, np.where(np.diff(filas) > 1)[0] + 1)
+        for banda in bandas:
+            if len(banda) < 3:
+                continue
+            inicio, fin = int(banda[0]), int(banda[-1])
+            ancho = float(np.median(anchos[banda]))
+            if ancho < 1.4 * len(banda):
+                continue
+            filas_ocupadas = np.flatnonzero(anchos)
+            extremos = [(inicio, int(filas_ocupadas[0])), (fin, int(filas_ocupadas[-1]))]
+            borde, punta = max(extremos, key=lambda par: abs(par[0] - par[1]))
+            if abs(borde - punta) < 6:
+                continue
+            fila = round((borde + punta) / 2)
+            columnas = np.flatnonzero(plana[fila])
+            if not len(columnas):
+                continue
+            columna = (columnas[0] + columnas[-1]) / 2
+            deshacer = cv2.invertAffineTransform(rotacion)
+            u, v = origen + ((deshacer @ [columna, fila, 1]) - 32) * radio / 29
+            punto = (round(u), round(v))
+            margen = cv2.pointPolygonTest(curva, punto, True)
+            puntaje = ancho * len(banda)
+            if margen >= 0.08 * radio and (mejor is None or puntaje > mejor[0]):
+                mejor = puntaje, punto
+    return mejor[1] if mejor is not None else None
+
+
 def calibracion(puntos):
     datos = np.asarray(puntos, dtype=np.float32)
     if datos.shape != (4, 4) or not np.isfinite(datos).all():
@@ -173,7 +212,11 @@ def detectar(curva, imagen, umbral, modelos, mapa, mapas=None):
         return dict(clase='union', postura='de_pie', similitud=None,
                     uv_px=(round(u), round(v)), xy_mm=None, requiere_reorientacion=True)
     clase, parecido = clasificar(curva, modelos)
-    uv = punto_interior(curva)
+    uv = centro_ramal_tee(curva) if clase == 'tee' else punto_interior(curva)
+    if uv is None:
+        # Mostrar la silueta sin publicar un objetivo de agarre dudoso.
+        return dict(clase=clase, postura='acostada', similitud=parecido,
+                    uv_px=punto_interior(curva), xy_mm=None, requiere_reorientacion=False)
     conocida = clase in CLASES.values()
     if mapas and conocida:
         mapa = mapas[clase]
