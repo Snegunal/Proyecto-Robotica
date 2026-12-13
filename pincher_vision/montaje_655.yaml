@@ -1,0 +1,16 @@
+# Calibración en la superficie de trabajo, imagen de 640 x 480.
+tablero:
+  lado_mm: 99.0
+  altura_calibracion_mm: 655.0  # Registro del montaje. Si cambia, recalibrar.
+  x_borde_mm: 25.0  # Ajuste del borde junto al «5» respecto a baseFija_link.
+  # Superior izquierda, superior derecha, inferior derecha, inferior izquierda.
+  esquinas_px:
+    - [269.35, 306.14]
+    - [393.54, 306.36]
+    - [393.78, 431.39]
+    - [269.09, 432.10]
+
+zona:
+  centro_px: [328, 342]
+  radio_px: 89
+umbral: 200

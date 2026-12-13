@@ -166,3 +166,31 @@ Para validar posición, compara varias referencias medidas en el centro y extrem
 | Dos piezas aparecen como una | Sepáralas, elimina sombras y revisa el umbral. |
 | Posiciones en píxeles | Comprueba modo, zona delimitada, clase y postura. |
 | Error creciente hacia los bordes | Revisa altura, perspectiva, distorsión de lente y posición de las esquinas. |
+
+## Montaje final con tablero de 99 mm
+
+Con la Logitech fija a 655 mm y publicando a 640 × 480, ejecuta:
+
+```bash
+python3 vision.py --tablero montaje_655.yaml
+```
+
+La homografía toma el borde junto al «5» como X = 25 mm y el centro del ancho del tablero como Y = 0. +X apunta arriba y +Y a la izquierda. Edita `tablero.x_borde_mm` si cambia la medida del borde al origen. Reinicia el nodo para leer los cambios. La altura guardada describe el montaje calibrado. Si se mueve la cámara, mide nuevas esquinas y ajusta el círculo.
+
+El nodo publica en `baseFija_link`. La zona circular permite ignorar detecciones cuyo punto cae fuera del área de recogida. Parte del círculo queda fuera del cuadrado de referencia. Comprueba esas posiciones con puntos medidos antes de utilizarlas en el brazo. La homografía mide sobre el plano de la mesa y falta medir Z para el agarre.
+
+### Aproximación simulada a una unión
+
+Con `--tablero montaje_655.yaml`, deja una sola unión acostada dentro del círculo.
+Arranca el controlador principal con `use_hardware:=false motor_model:=ax12a`.
+En otra terminal con ROS cargado, ejecuta `python3 aproximar_union.py`.
+La prueba lee un objetivo de visión y un estado articular. Calcula una consigna
+para simulación únicamente si la inversa encuentra una solución válida.
+El script imprime la consigna para revisarla y no publica comandos.
+
+La cara superior del círculo verde está a Z = 6 mm en baseFija_link.
+Los 655 mm del montaje de cámara se midieron desde esa superficie.
+Con 60 mm de aproximación sobre el círculo, el objetivo inicial es Z = 66 mm. Puedes cambiar esas medidas con `--z-mesa-mm` y
+`--aproximacion-mm`. La inclinación geométrica inicial es 180°, ajustable con
+`--phi-deg`. Si los límites impiden resolver el objetivo, prueba una posición
+distinta y comprueba los límites y ceros reales antes de considerar cambios.

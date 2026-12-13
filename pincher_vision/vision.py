@@ -141,6 +141,25 @@ def mapas_carta(config, robot=False):
     return mapas
 
 
+def calibracion_tablero(config):
+    tablero = config['tablero']
+    lado = float(tablero['lado_mm'])
+    borde = float(tablero['x_borde_mm'])
+    if not np.isfinite([lado, borde]).all() or lado <= 0:
+        raise ValueError('El lado debe ser positivo y el desplazamiento debe ser finito')
+    mitad = lado / 2
+    plano = [[borde + lado, mitad], [borde + lado, -mitad],
+             [borde, -mitad], [borde, mitad]]
+    _, matriz = calibracion(np.column_stack((tablero['esquinas_px'], plano)))
+    zona = config['zona']
+    u, v = map(int, zona['centro_px'])
+    radio = int(zona['radio_px'])
+    if radio <= 0 or not (radio <= u < 640 - radio and radio <= v < 480 - radio):
+        raise ValueError('La zona circular debe caber en la imagen de 640 x 480')
+    contorno = cv2.ellipse2Poly((u, v), (radio, radio), 0, 0, 360, 4)
+    return (np.float32(contorno), matriz), ((u, v), radio)
+
+
 def posicion(punto, mapa):
     if mapa is None or cv2.pointPolygonTest(mapa[0], punto, False) < 0:
         return None
@@ -176,7 +195,16 @@ class Vision(Node):
         self.mapa = None
         self.marco = None
         self.mapas = None
-        if args.carta or args.robot:
+        self.zona = None
+        umbral = self.config.get('umbral', 145)
+        if args.tablero:
+            montaje = yaml.safe_load(args.tablero.read_text())
+            self.mapa, self.zona = calibracion_tablero(montaje)
+            self.marco = 'baseFija_link'
+            umbral = int(montaje['umbral'])
+            if not 0 <= umbral <= 255:
+                raise ValueError('El umbral debe estar entre 0 y 255')
+        elif args.carta or args.robot:
             config = yaml.safe_load(args.config.read_text())
             self.mapas = mapas_carta(config, robot=args.robot)
             self.mapa = self.mapas['mesa']
@@ -190,7 +218,7 @@ class Vision(Node):
         self.activo = True
         self.avisado = False
         cv2.namedWindow(VENTANA)
-        cv2.createTrackbar('Umbral', VENTANA, self.config.get('umbral', 145), 255, lambda _: None)
+        cv2.createTrackbar('Umbral', VENTANA, umbral, 255, lambda _: None)
         cv2.setMouseCallback(VENTANA, self.clic)
         self.create_timer(0.5, self.vigilar)
         self.get_logger().info(f'Modelos cargados: {list(self.modelos)}. Esperando /image_raw')
@@ -225,6 +253,9 @@ class Vision(Node):
         vista = imagen.copy()
         umbral = cv2.getTrackbarPos('Umbral', VENTANA)
         curvas = list(contornos(imagen, umbral))
+        if self.zona is not None:
+            curvas = [curva for curva in curvas
+                      if cv2.pointPolygonTest(self.mapa[0], punto_interior(curva), False) >= 0]
         piezas = []
         if self.mapa:
             cv2.polylines(vista, [np.int32(self.mapa[0])], True, (255, 160, 0), 1)
@@ -279,6 +310,7 @@ def main():
     parser.add_argument('--datos', type=Path, default=Path.home() / '.ros' / 'pincher_vision')
     parser.add_argument('--config', type=Path, default=Path(__file__).with_name('config.yaml'))
     referencia = parser.add_mutually_exclusive_group()
+    referencia.add_argument('--tablero', type=Path, help='YAML del tablero y la zona de trabajo')
     referencia.add_argument('--robot', action='store_true', help='Aplicar transformación medida a link0')
     referencia.add_argument('--carta', action='store_true', help='Medir desde el centro de imagen')
     referencia.add_argument('--esquinas', type=json.loads, help='Cuatro filas [u,v,x_mm,y_mm]')
