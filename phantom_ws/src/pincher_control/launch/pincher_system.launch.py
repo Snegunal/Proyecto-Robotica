@@ -25,11 +25,13 @@ def generate_launch_description():
         DeclareLaunchArgument('home_on_startup', default_value='false'),
         DeclareLaunchArgument('start_gui', default_value='true'),
         DeclareLaunchArgument('start_rviz', default_value='true'),
+        DeclareLaunchArgument('use_suction_cup', default_value='false'),
         DeclareLaunchArgument('use_meshes', default_value='false'),
         IncludeLaunchDescription(
             display_launch,
             launch_arguments={
                 'use_meshes': LaunchConfiguration('use_meshes'),
+                'use_suction_cup': LaunchConfiguration('use_suction_cup'),
                 'start_rviz': LaunchConfiguration('start_rviz'),
                 'use_sim_time': 'false',
             }.items(),

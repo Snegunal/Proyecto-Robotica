@@ -11,10 +11,16 @@ import math
 # 1. PARAMETROS GEOMETRICOS DEL ROBOT [mm]
 # ============================================================
 
-L1 = 48.54 + 81.23
-L2 = 104.74
-L3 = 104.50
-L4 = 73.54
+# Geometría de phantom_ws/src/pincher_description/urdf/robot.xacro.
+# En cero, los ejes de hombro, codo y muñeca quedan a 146, 245.5 y
+# 345 mm sobre baseFija_link. El origen de tool queda a 418.54 mm.
+BASE_X = 0.3125  # Eje de waist respecto a baseFija_link.
+L1 = 146.0      # Plano base al eje del hombro.
+L2 = 99.5       # Hombro a codo.
+L3 = 99.5       # Codo a muñeca.
+L4 = 73.54      # Muñeca a tool de la pinza de dos dedos.
+VENTOSA_AXIAL_MM = 148.75   # Componente Z con la muñeca en cero.
+VENTOSA_RADIAL_MM = -20.0   # Componente X en el plano del brazo.
 
 TOL = 1e-9
 
@@ -26,7 +32,7 @@ TOL = 1e-9
 LIMITES = [
     (-150.0, 150.0),     # Base
     (-75.0,   30.0),     # Hombro
-    (-85.0,   60.0),     # Codo
+    (-130.0, 130.0),     # Codo: rango de ensayo dentro del URDF.
     (-80.0,   90.0),     # Muneca
     (-60.0,   30.0)      # Pinza
 ]
@@ -85,28 +91,21 @@ def distancia_articular(q, q_actual):
 # 4. CINEMATICA DIRECTA
 # ============================================================
 
-def cinematica_directa(q):
+def proyeccion_herramienta(phi, ventosa):
+    axial, radial = (VENTOSA_AXIAL_MM, VENTOSA_RADIAL_MM) if ventosa else (L4, 0.0)
+    seno, coseno = math.sin(phi), math.cos(phi)
+    return axial * seno + radial * coseno, axial * coseno - radial * seno
 
+
+def cinematica_directa(q, *, ventosa=False):
+    """Devuelve posición en baseFija_link en mm e inclinación de la muñeca en grados."""
     t1, t2, t3, t4 = map(math.radians, q[:4])
-
     phi = t2 + t3 + t4
-
-    r = (
-        L2 * math.sin(t2)
-        + L3 * math.sin(t2 + t3)
-        + L4 * math.sin(phi)
-    )
-
-    x = r * math.cos(t1)
-
+    r_tcp, z_tcp = proyeccion_herramienta(phi, ventosa)
+    r = L2 * math.sin(t2) + L3 * math.sin(t2 + t3) + r_tcp
+    x = BASE_X + r * math.cos(t1)
     y = r * math.sin(t1)
-
-    z = (
-        L1
-        + L2 * math.cos(t2)
-        + L3 * math.cos(t2 + t3)
-        + L4 * math.cos(phi)
-    )
+    z = L1 + L2 * math.cos(t2) + L3 * math.cos(t2 + t3) + z_tcp
 
     return x, y, z, math.degrees(phi)
 
@@ -115,12 +114,20 @@ def cinematica_directa(q):
 # 5. CINEMATICA INVERSA
 # ============================================================
 
-def cinematica_inversa(x, y, z, phi_deg, q_actual):
+def cinematica_inversa(x, y, z, phi_deg, q_actual, *, solo_geometria=False, ventosa=False):
+    """Resuelve la posición de tool o suction_tcp en baseFija_link.
+
+    En solo_geometria, la mejor solución puede exceder los límites articulares.
+    Su campo valida sigue indicando si cumple los límites para el control.
+    """
 
     if not all(math.isfinite(v) for v in [x, y, z, phi_deg]):
         raise ValueError("Pose cartesiana no valida.")
 
-    if len(q_actual) != 5 or verificar_limites(q_actual):
+    if len(q_actual) != 5 or not all(math.isfinite(q) for q in q_actual):
+        raise ValueError("Configuracion actual no valida.")
+
+    if not solo_geometria and verificar_limites(q_actual):
         raise ValueError("Configuracion actual no valida.")
 
     phi = math.radians(phi_deg)
@@ -131,7 +138,8 @@ def cinematica_inversa(x, y, z, phi_deg, q_actual):
     # Distancia radial del TCP
     # --------------------------------------------------------
 
-    r1 = math.hypot(x, y)
+    x_eje = x - BASE_X
+    r1 = math.hypot(x_eje, y)
 
     # --------------------------------------------------------
     # Configuraciones posibles de la base
@@ -145,7 +153,7 @@ def cinematica_inversa(x, y, z, phi_deg, q_actual):
 
     else:
 
-        t1 = math.atan2(y, x)
+        t1 = math.atan2(y, x_eje)
 
         bases = [
             (t1, r1),
@@ -160,8 +168,7 @@ def cinematica_inversa(x, y, z, phi_deg, q_actual):
 
         # Proyecciones del ultimo eslabon
 
-        a1 = L4 * math.sin(phi)
-        b1 = L4 * math.cos(phi)
+        a1, b1 = proyeccion_herramienta(phi, ventosa)
 
         # Centro de la muneca respecto al hombro
 
@@ -250,7 +257,7 @@ def cinematica_inversa(x, y, z, phi_deg, q_actual):
             # Validacion mediante cinematica directa
             # ------------------------------------------------
 
-            xc, yc, zc, phic = cinematica_directa(q)
+            xc, yc, zc, phic = cinematica_directa(q, ventosa=ventosa)
 
             error_pos = math.sqrt(
                 (xc - x)**2
@@ -282,12 +289,16 @@ def cinematica_inversa(x, y, z, phi_deg, q_actual):
     # Seleccionar la solucion mas cercana a la posicion actual
     # --------------------------------------------------------
 
-    validas = [
-        s for s in soluciones if s["valida"]
-    ]
+    if solo_geometria:
+        candidatas = [
+            s for s in soluciones
+            if s["error_pos"] <= 1e-6 and s["error_phi"] <= 1e-6
+        ]
+    else:
+        candidatas = [s for s in soluciones if s["valida"]]
 
     mejor = min(
-        validas,
+        candidatas,
         key=lambda s: s["distancia"],
         default=None
     )

@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -35,8 +36,13 @@ def _launch_setup(context):
     use_meshes = LaunchConfiguration('use_meshes').perform(context).lower()
     robot_description = xacro.process_file(
         xacro_file,
-        mappings={'use_meshes': use_meshes},
+        mappings={
+            'use_meshes': use_meshes,
+            'use_suction_cup': LaunchConfiguration('use_suction_cup').perform(context),
+        },
     ).toxml()
+    mesh_uri = (Path(package_share) / 'meshes').as_uri() + '/'
+    robot_description = robot_description.replace('package://pincher_description/meshes/', mesh_uri)
 
     return [
         Node(
