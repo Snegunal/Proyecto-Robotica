@@ -2212,6 +2212,12 @@ class App:
             value="Sin trayectoria calculada"
         )
 
+        self.vision_offset_file = BASE_DIR / "offset_vision.json"
+        self.vision_offsets = {axis: tk.StringVar(value=value)
+                               for axis, value in (("x", "0"), ("y", "-5"), ("z", "0"))}
+        self.vision_offset_enabled = tk.BooleanVar(value=True)
+        self.load_vision_offsets()
+
         self.auto_params = {
             "aproximacion": tk.DoubleVar(value=66.0),
             "recogida": tk.DoubleVar(value=51.0),
@@ -2324,6 +2330,18 @@ class App:
             font=("Arial", 11, "bold")
         ).pack(pady=6)
 
+        offset_box = ttk.LabelFrame(seleccion, text="COMPENSACIÓN VISIÓN [mm]", padding=4)
+        offset_box.pack(fill="x", pady=3)
+        for col, axis in enumerate(("x", "y", "z")):
+            ttk.Label(offset_box, text=axis.upper()).grid(row=0, column=2*col)
+            ttk.Spinbox(offset_box, from_=-20, to=20, increment=1,
+                        textvariable=self.vision_offsets[axis], width=6).grid(row=0, column=2*col+1, padx=3)
+        ttk.Checkbutton(offset_box, text="Activar", variable=self.vision_offset_enabled).grid(row=1, column=0, columnspan=2, sticky="w")
+        ttk.Button(offset_box, text="Cero", command=self.reset_vision_offsets).grid(row=1, column=2, columnspan=2)
+        ttk.Button(offset_box, text="Guardar", command=self.save_vision_offsets).grid(row=1, column=4, columnspan=2)
+        for var in (*self.vision_offsets.values(), self.vision_offset_enabled, self.auto_params["recogida"]):
+            var.trace_add("write", self.vision_offset_changed)
+
         # ----------------------------------------------------
         # PARÁMETROS
         # ----------------------------------------------------
@@ -2358,7 +2376,7 @@ class App:
                 row=i,
                 column=0,
                 sticky="w",
-                pady=3
+                pady=1
             )
 
             ttk.Entry(
@@ -2369,7 +2387,7 @@ class App:
                 row=i,
                 column=1,
                 padx=8,
-                pady=3
+                pady=1
             )
 
         # ----------------------------------------------------
@@ -2497,6 +2515,67 @@ class App:
     # DETECCIÓN VÁLIDA Y RECIENTE
     # ========================================================
 
+    def read_vision_offsets(self, effective=True):
+        values = tuple(float(self.vision_offsets[a].get()) for a in ("x", "y", "z"))
+        if not all(math.isfinite(v) and abs(v) <= 20 for v in values):
+            raise ValueError("Offsets fuera del rango ±20 mm.")
+        return values if not effective or self.vision_offset_enabled.get() else (0., 0., 0.)
+
+    def load_vision_offsets(self):
+        if not self.vision_offset_file.exists():
+            return
+        try:
+            data = json.loads(self.vision_offset_file.read_text(encoding="utf-8"))
+            values = [float(data[a]) for a in ("x", "y", "z")]
+            if not all(math.isfinite(v) and abs(v) <= 20 for v in values):
+                raise ValueError("Offsets inválidos")
+            if not isinstance(data["enabled"], bool):
+                raise ValueError("Estado inválido")
+            for a, v in zip(("x", "y", "z"), values):
+                self.vision_offsets[a].set(str(v))
+            self.vision_offset_enabled.set(data["enabled"])
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            print("No se cargaron offsets de visión:", exc)
+
+    def save_vision_offsets(self):
+        try:
+            values = self.read_vision_offsets(effective=False)
+            data = dict(zip(("x", "y", "z"), values))
+            data["enabled"] = self.vision_offset_enabled.get()
+            self.vision_offset_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            self.auto_status.set("Compensación guardada.")
+        except Exception as exc:
+            self.auto_status.set(str(exc))
+
+    def reset_vision_offsets(self):
+        for var in self.vision_offsets.values():
+            var.set("0")
+
+    def update_vision_offset_display(self):
+        if self.auto_target is None:
+            self.auto_position.set("Original / objetivo: sin captura")
+            return
+        _, x, y = self.auto_target
+        try:
+            dx, dy, dz = self.read_vision_offsets()
+            z = float(self.auto_params["recogida"].get())
+            if not math.isfinite(z):
+                raise ValueError("Z inválida")
+            self.auto_position.set(f"Visión: X={x:.2f} | Y={y:.2f} mm\n"
+                                   f"Objetivo: X={x+dx:.2f} | Y={y+dy:.2f} | Z={z+dz:.2f} mm")
+        except (ValueError, tk.TclError):
+            self.auto_position.set("Compensación o altura inválida.")
+
+    def vision_offset_changed(self, *_):
+        self.update_vision_offset_display()
+        # No cambiar una trayectoria que ya está en ejecución.
+        if self.auto_running:
+            return
+        self.auto_path = None
+        if hasattr(self, "auto_table"):
+            self.auto_table.delete(*self.auto_table.get_children())
+        self.auto_step.set("Compensación modificada. Recalcula la trayectoria.")
+
     def get_auto_detection(self):
 
         now = time.monotonic()
@@ -2582,9 +2661,7 @@ class App:
                 clase, x, y
             )
 
-            self.auto_position.set(
-                f"X: {x:.2f} mm | Y: {y:.2f} mm"
-            )
+            self.update_vision_offset_display()
 
             self.auto_status.set(
                 f"{clase.upper()} capturada | "
@@ -2632,6 +2709,12 @@ class App:
         if not np.all(np.isfinite(list(p.values()))):
 
             raise RuntimeError("Parámetros inválidos.")
+
+        dx, dy, dz = self.read_vision_offsets()
+        x += dx
+        y += dy
+        # Z compensa únicamente la altura de contacto; las alturas de seguridad se conservan.
+        p["recogida"] += dz
 
         if not (
             p["recogida"] < p["aproximacion"]
@@ -3013,6 +3096,8 @@ class App:
         try:
 
             path = future.result()
+            if tuple(self.make_auto_targets()) != self.auto_snapshot:
+                raise RuntimeError("Cambió la configuración durante el cálculo. Recalcula.")
 
             self.auto_path = path
 
