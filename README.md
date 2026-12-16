@@ -1,139 +1,208 @@
-# ROS 2 Lyrical · PhantomX Pincher X100
+# Proyecto de Robótica · PhantomX Pincher X100
 
-Workspace consolidado a partir de la copia del 15 de diciembre de 2026, para Ubuntu 26.04 / ROS 2 Lyrical. El archivo ZIP original queda como respaldo.
+Sistema de control del manipulador PhantomX Pincher P1 con ROS 2 Lyrical. Integra un Teach Pendant, gemelo digital en RViz, control articular y cartesiano, reconocimiento de accesorios de PVC (codo, tee y unión) mediante cámara y control de los motores DYNAMIXEL AX-12A.
 
-## Estructura
+## 1. Estructura del repositorio
 
 ```text
-ros2_lyrical/
-├── phantom_ws/                  # Único workspace operativo del manipulador
+Proyecto-Robotica/
+├── phantom_ws/
 │   ├── src/
-│   │   ├── pincher_control/     # Controlador DYNAMIXEL y adaptador de estados
-│   │   ├── pincher_description/ # Modelo de estación usado por visión
-│   │   └── phantomx_pincher_description/ # Gemelo URDF del Teach Pendant
-│   └── diagnostico/            # Lectura y comprobación de motores
+│   │   ├── pincher_control/
+│   │   ├── pincher_description/
+│   │   └── phantomx_pincher_description/
+│   └── diagnostico/
 ├── teach_pendant/
-│   ├── teach_pendant.py         # Última versión: auto real fluido
-│   └── limites_phantom.json     # Configuración original, revisar antes de uso real
-├── pincher_vision/              # Cámara, visión, calibración y prueba separada
-├── KIT_Phantom_X_Pincher_ROS2/  # Kit original de referencia, no compilar aquí
-├── actividades/                 # Todo el material de laboratorio disponible
-│   ├── Actividad_04/
-│   ├── Actividad_07/
-│   ├── Actividad_12/
-│   ├── Actividad_13/
-│   ├── Calibracion/
-│   ├── Coreografia/
-│   ├── Movimiento_sinusoidal/
-│   ├── Secuencias/
-│   └── ROS2_basico/
-├── documentacion/               # Enunciado del proyecto, diagramas TF
-└── .gitignore
+│   ├── teach_pendant.py
+│   └── limites_phantom.json
+├── pincher_vision/
+│   ├── vision.py
+│   ├── montaje_655.yaml
+│   ├── plantillas.json
+│   ├── cinematica_inversa_vision.py
+│   └── aproximar_union.py
+├── documentacion/
+├── .gitignore
+└── README.md
 ```
 
-El Teach Pendant no es un paquete ROS ni un workspace adicional: es una aplicación Python que utiliza los paquetes instalados en `phantom_ws`. El KIT conserva el árbol original, incluido su `phantom_ws` de referencia, pero tiene `COLCON_IGNORE` y no forma parte de la compilación operativa. Las prácticas básicas se guardan dentro de actividades, con sus propios `src/` si deben compilarse.
+El único workspace operativo es `phantom_ws`. La versión definitiva de la interfaz, anteriormente denominada `control_integral_auto_real_fluido.py`, se encuentra en `teach_pendant/teach_pendant.py`. El Teach Pendant inicia automáticamente el gemelo digital en RViz y el publicador del modelo del robot.
 
-## 1. Instalación inicial
+## 2. Preparación e instalación
 
-Extrae el ZIP en una ubicación nueva. No sobrescribas tu instalación que funcionaba. Puedes renombrar tu carpeta anterior como respaldo antes de mover esta a `~/ros2_lyrical`.
+### Requisitos
 
-En una terminal (sustituye la ruta si elegiste otra):
+- Ubuntu 26.04 LTS y ROS 2 Lyrical instalado.
+- Computador con sesión gráfica, terminal Bash y acceso al robot.
+- Cámara Logitech USB UVC (montaje cenital a 655 mm, resolución de 640 × 480).
+- PhantomX Pincher con motores AX-12A y adaptador DYNAMIXEL conectado por USB.
+- Dependencias de ROS 2: RViz 2, xacro, robot_state_publisher, DYNAMIXEL SDK, cv_bridge y v4l2_camera.
+- Python del sistema con NumPy, SciPy, OpenCV, PyYAML, Tkinter y Pillow/ImageTk.
+
+Con ROS 2 instalado y su repositorio APT configurado, las dependencias de visión e interfaz se pueden preparar con:
 
 ```bash
-cd ~/ros2_lyrical/phantom_ws
+sudo apt update
+sudo apt install v4l-utils ros-lyrical-v4l2-camera ros-lyrical-cv-bridge \
+  python3-opencv python3-numpy python3-scipy python3-yaml \
+  python3-tk python3-pil python3-pil.imagetk
+```
+
+### Descargar el proyecto
+
+Mientras la reorganización está en su rama de trabajo, clona esa versión:
+
+```bash
+cd ~
+git clone -b reorganizacion-proyecto https://github.com/Snegunal/Proyecto-Robotica.git
+cd ~/Proyecto-Robotica
+```
+
+Una vez integrada la reorganización en `main`, basta con clonar el repositorio sin la opción `-b reorganizacion-proyecto`. Si ya tienes el repositorio en otra carpeta (por ejemplo, `~/Proyecto-Robotica-Limpio`), conserva esa ruta y úsala en los comandos siguientes; no es necesario volver a clonarlo.
+
+### Compilar el workspace (primera instalación o cambios en los paquetes ROS)
+
+```bash
+cd ~/Proyecto-Robotica/phantom_ws
 source /opt/ros/lyrical/setup.bash
+
+# Si rosdep ya está configurado en el equipo:
+rosdep install --from-paths src --ignore-src -r -y
+
 colcon build --symlink-install
 source install/setup.bash
-ros2 pkg list | grep -E 'pincher_control|pincher_description|phantomx_pincher_description'
+ros2 pkg list | grep pincher
 ```
 
-Se eliminaron los directorios generados `build/`, `install/`, `log/` y cachés; se regeneran durante la compilación. Deben estar instaladas las dependencias que utilizaba el proyecto en el equipo original (ROS 2, xacro, RViz, robot_state_publisher, DYNAMIXEL SDK, OpenCV, cv_bridge, NumPy, SciPy, Tkinter, Pillow, PyYAML y v4l2_camera, entre otras). No se incluye ROS 2 ni se cambia su instalación.
+La compilación debe reconocer tres paquetes: `pincher_control`, `pincher_description` y `phantomx_pincher_description`. Los directorios `build/`, `install/` y `log/` se generan localmente; no es necesario descargarlos ni subirlos a Git.
 
-## 2. Abrir solo el Teach Pendant en simulación
+## 3. Puesta en marcha del sistema completo
+
+Conecta la cámara Logitech, el adaptador DYNAMIXEL y la alimentación del manipulador. Comprueba que la zona de movimiento esté despejada, que la estación corresponda a la configuración calibrada y que el paro del robot esté disponible.
+
+Abre **cuatro terminales independientes** y mantenlas abiertas durante la ejecución. Todas utilizan `ROS_DOMAIN_ID=42` y `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`, por lo que este procedimiento supone que los nodos se ejecutan en el mismo computador.
+
+### Terminal 1 — Teach Pendant y RViz
 
 ```bash
-cd ~/ros2_lyrical
+cd ~/Proyecto-Robotica
 source /opt/ros/lyrical/setup.bash
 source phantom_ws/install/setup.bash
+
+export ROS_DOMAIN_ID=42
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+
 python3 teach_pendant/teach_pendant.py
 ```
 
-El propio Teach Pendant fija el dominio 42 y descubrimiento LOCALHOST, genera su URDF con ventosa y abre RViz y robot_state_publisher. No inicies sliders, otro RViz con publicador de estados, ni otro Teach Pendant en paralelo.
+Se abrirán la interfaz del Teach Pendant y RViz con el modelo del PhantomX Pincher y la ventosa. No inicies otros publicadores de `/joint_states` o `/robot_description`, ni otro Teach Pendant en paralelo.
 
-El script guardará las poses y los ajustes de visión en su propia carpeta (`poses_phantom.json` y `offset_vision.json`), cuando correspondan. Estos archivos no estaban presentes en la copia y no se inventaron.
-
-## 3. Sistema integrado con visión
-
-Los siguientes comandos son una guía para comprobar el flujo en simulación y en el mismo equipo. Todas las terminales usan el dominio 42. Se puede cambiar la ruta del dispositivo de cámara después de consultar `v4l2-ctl --list-devices`.
-
-**Terminal 1 — cámara**
+### Terminal 2 — Cámara Logitech
 
 ```bash
 source /opt/ros/lyrical/setup.bash
+
 export ROS_DOMAIN_ID=42
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+
 v4l2-ctl --list-devices
-# Cambia /dev/video2 por el dispositivo correcto.
-ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video2 -p 'image_size:=[640,480]' -p pixel_format:=YUYV
 ```
 
-**Terminal 2 — visión**
+Identifica la Logitech (en el equipo de prueba aparece como `UVC Camera (046d:0825)`). En el último arranque correspondía a `/dev/video4`. La numeración puede variar; selecciona el dispositivo de captura de video y no la cámara infrarroja del portátil.
 
 ```bash
-cd ~/ros2_lyrical/pincher_vision
+ros2 run v4l2_camera v4l2_camera_node --ros-args \
+  -p video_device:=/dev/video4 \
+  -p 'image_size:=[640,480]' \
+  -p pixel_format:=YUYV
+```
+
+La cámara publica los cuadros en `/image_raw`. Si aparece el aviso de que no se encuentra el archivo YAML de calibración intrínseca de ROS, comprueba que las imágenes sigan llegando; el detector utiliza adicionalmente la calibración geométrica del montaje cenital.
+
+### Terminal 3 — Detección de piezas
+
+```bash
+cd ~/Proyecto-Robotica/pincher_vision
 source /opt/ros/lyrical/setup.bash
+
 export ROS_DOMAIN_ID=42
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+
 python3 vision.py --tablero montaje_655.yaml
 ```
 
-**Terminal 3 — controlador simulado**
+Se abrirá la ventana de visión. Coloca las piezas acostadas y separadas dentro de la zona de recogida. El detector identifica el tipo de tubería y publica sus coordenadas en milímetros en `/pincher/vision/piezas`. El Teach Pendant recibe la imagen y las detecciones.
+
+El archivo `montaje_655.yaml` corresponde al montaje cenital utilizado durante el desarrollo. Si se cambia la posición de la cámara, su altura, orientación o la mesa, se debe volver a comprobar la calibración antes de ordenar movimientos físicos.
+
+### Terminal 4 — Controlador del robot físico
 
 ```bash
-cd ~/ros2_lyrical
+cd ~/Proyecto-Robotica/phantom_ws
 source /opt/ros/lyrical/setup.bash
-source phantom_ws/install/setup.bash
+source install/setup.bash
+
 export ROS_DOMAIN_ID=42
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-ros2 run pincher_control control_servo --ros-args -p motor_model:=ax12a -p use_hardware:=false -p home_on_startup:=false -r /joint_states:=/pincher/joint_states_raw
+
+ls -l /dev/ttyUSB*
 ```
 
-Se ejecuta el nodo directamente para que su realimentación use `/pincher/joint_states_raw`; el Teach Pendant publica los estados del gemelo en `/joint_states` y administra su propia vista. No se utiliza `pincher_system.launch.py` a la vez que el Teach Pendant.
-
-**Terminal 4 — Teach Pendant**
+Comprueba el puerto del adaptador. En el equipo de prueba es `/dev/ttyUSB0`; cuando corresponda, cambia ese valor en el comando.
 
 ```bash
-cd ~/ros2_lyrical
+ros2 run pincher_control control_servo --ros-args \
+  -p motor_model:=ax12a \
+  -p use_hardware:=true \
+  -p port:=/dev/ttyUSB0 \
+  -p home_on_startup:=false \
+  -r /joint_states:=/pincher/joint_states_raw
+```
+
+Este comando inicia la comunicación con los motores reales y remapea la realimentación articular a `/pincher/joint_states_raw`. No ordena un retorno a HOME al arrancar y el controlador consolidado inicia con el torque deshabilitado. No ejecutar `pincher_system.launch.py` ni otro controlador al mismo tiempo.
+
+## 4. Comprobación y operación
+
+| Componente | Resultado esperado |
+|---|---|
+| Teach Pendant | Interfaz de control abierta y conectada a las posiciones articulares. |
+| RViz | Gemelo digital con el modelo del robot y la ventosa. |
+| Cámara | Imágenes de la Logitech a 640 × 480. |
+| Visión | Detecciones de codos, tees y uniones, con coordenadas de recogida. |
+| Controlador | Comunicación DYNAMIXEL inicializada y realimentación articular válida. |
+
+Antes de habilitar el torque, verifica la correspondencia de las posiciones y sentidos articulares, los ceros, el TCP y los límites en `teach_pendant/limites_phantom.json` con el montaje físico. Habilita el torque desde el Teach Pendant únicamente cuando estas condiciones estén verificadas. No ejecutes una secuencia automática si la detección, la calibración o el estado articular no son correctos.
+
+Para diagnosticar la comunicación, abre una terminal adicional:
+
+```bash
 source /opt/ros/lyrical/setup.bash
-source phantom_ws/install/setup.bash
 export ROS_DOMAIN_ID=42
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-python3 teach_pendant/teach_pendant.py
+
+ros2 topic list
+ros2 topic echo /pincher/vision/piezas --once
+ros2 topic echo /pincher/joint_states_raw --once
 ```
 
-Comprueba la conectividad de ROS 2 con `ros2 topic list`, `ros2 topic echo /pincher/vision/piezas --once` y `ros2 topic echo /pincher/joint_states_raw --once` en ese mismo dominio.
+| Tópico | Función |
+|---|---|
+| `/image_raw` | Imágenes de cámara. |
+| `/pincher/vision/piezas` | Detecciones y coordenadas. |
+| `/pincher/joint_states_raw` | Realimentación de los motores físicos. |
+| `/joint_states` | Estados del gemelo digital. |
+| `/pincher/command` | Consignas articulares al controlador. |
 
-**Robot físico:** antes de modificar la consigna para usar hardware, valida con el montaje real las lecturas, sentido de cada motor, cero, límites, puerto y mapeo del TCP; deja la zona libre y comprueba el paro. Se conservó el controlador local, que inicia sin habilitar torque. El sistema anterior de visión independiente utilizaba signos y offsets distintos y habilitaba torque al iniciar. No se deben transferir sus calibraciones a ciegas. Tampoco se ha comprobado físicamente la integración de esta carpeta reorganizada.
+La interfaz puede guardar poses en `teach_pendant/poses_phantom.json` y ajustes en `teach_pendant/offset_vision.json`, según las acciones del operador. Estos valores dependen del montaje; no reutilices calibraciones de otra estación sin comprobarlas.
 
-## 4. Laboratorio
+### Cierre
 
-Consulta [actividades/README.md](actividades/README.md). Los archivos de las prácticas no dependen del Teach Pendant salvo que el propio procedimiento lo requiera. Los scripts de diagnóstico y las diferentes rutinas no deben ejecutarse simultáneamente sobre el mismo robot.
+Detén las secuencias desde el Teach Pendant, deja el manipulador en una condición segura (considera que al deshabilitar el torque el brazo puede perder sustentación) y cierra los procesos. Puedes detener los nodos individualmente con `Ctrl+C`.
 
-## 5. Prueba independiente de visión
+## 5. Documentación técnica
 
-`pincher_vision/aproximar_union.py` mantiene la lógica original de ensayos separados de la interfaz. Su cálculo usa el modelo de estación (`baseFija_link` y `suction_tcp`), con su módulo específico `cinematica_inversa_vision.py`; no es otro Teach Pendant. La vista previa independiente exige dominio 23 según el código. Para probarla, cerrar antes los nodos de la configuración 42 y utilizar el dominio 23 en cámara y detector:
+- [Enunciado del proyecto final](documentacion/Proyecto_Final_Robotica_2026-II.pdf).
+- [Guía de visión y calibración](pincher_vision/README.md).
+- [Registro de la reorganización del código](documentacion/CAMBIOS.md).
 
-```bash
-cd ~/ros2_lyrical/pincher_vision
-source /opt/ros/lyrical/setup.bash
-source ../phantom_ws/install/setup.bash
-export ROS_DOMAIN_ID=23
-export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-python3 aproximar_union.py --ensayo-real --desde-cero --pieza union
-```
-
-Este modo sirve para revisar la trayectoria en RViz, sin enviar movimiento al brazo. No usar el modo físico del ensayo independiente hasta validar su calibración contra el controlador consolidado. Véase [guía de visión](pincher_vision/README.md) para los conceptos y parámetros del detector.
-
-## 6. Organización y alcance
-
-Consulta [documentacion/CAMBIOS.md](documentacion/CAMBIOS.md) para conocer qué fue recuperado, movido y descartado. Esta es una copia limpia, no un cambio aplicado directamente al repositorio GitHub; el historial permanece en el ZIP original.
+El script `pincher_vision/aproximar_union.py` se conserva como ensayo independiente y no es necesario para ejecutar las cuatro terminales del Teach Pendant. Utiliza una configuración y dominio ROS distintos (23), por lo que no debe ejecutarse simultáneamente con el sistema descrito aquí.
