@@ -37,7 +37,6 @@ class PincherController(Node):
             ['waist', 'shoulder', 'elbow', 'wrist', 'gripper'],
         )
         self.declare_parameter('joint_signs', [1.0, 1.0, 1.0, 1.0, 1.0])
-        self.declare_parameter('zero_offsets_deg', [0.1, -0.12, 0.0, 0.39, 0.08])
         self.declare_parameter('home_positions', [-1, -1, -1, -1, -1])
         self.declare_parameter('moving_speed', 100)
         self.declare_parameter('max_speed_value', 1023)
@@ -55,7 +54,6 @@ class PincherController(Node):
         self.dxl_ids = [int(value) for value in self.get_parameter('dxl_ids').value]
         self.joint_names = [str(value) for value in self.get_parameter('joint_names').value]
         self.joint_signs = [float(value) for value in self.get_parameter('joint_signs').value]
-        self.zero_offsets = [math.radians(float(v)) for v in self.get_parameter('zero_offsets_deg').value]
         raw_home = [int(value) for value in self.get_parameter('home_positions').value]
         self.moving_speed = int(self.get_parameter('moving_speed').value)
         self.max_speed_value = int(self.get_parameter('max_speed_value').value)
@@ -178,7 +176,7 @@ class PincherController(Node):
                 dxl_id,
                 self.profile.torque_enable_addr,
                 1,
-                1,
+                0,
                 'Torque Enable',
             ):
                 all_ok = False
@@ -204,7 +202,7 @@ class PincherController(Node):
                 'equivalente al Torque Limit(34) del AX-12A.'
             )
 
-        self.torque_enabled = all_ok
+        self.torque_enabled = False
         if all_ok:
             self._publish_status('Comunicación DYNAMIXEL inicializada correctamente.')
             return True
@@ -315,7 +313,7 @@ class PincherController(Node):
         return self.profile.raw_to_radians(raw) * self.joint_signs[joint_index]
 
     def _joint_radians_to_raw(self, radians: float, joint_index: int) -> int:
-        motor_radians = (float(radians) + self.zero_offsets[joint_index]) / self.joint_signs[joint_index]
+        motor_radians = float(radians) / self.joint_signs[joint_index]
         return self.profile.radians_to_raw(motor_radians)
 
     def _command_pairs(self, msg: JointState) -> Iterable[Tuple[int, float]]:
@@ -340,7 +338,7 @@ class PincherController(Node):
         for joint_index, radians in self._command_pairs(msg):
             command_received = True
             raw_goal = self._joint_radians_to_raw(radians, joint_index)
-            clamped_radians = self._raw_to_joint_radians(raw_goal, joint_index) - self.zero_offsets[joint_index]
+            clamped_radians = self._raw_to_joint_radians(raw_goal, joint_index)
             self.commanded_joint_positions[joint_index] = clamped_radians
 
             if self.use_hardware:

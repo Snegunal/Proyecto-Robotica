@@ -6,7 +6,7 @@ pincher_controller:
     baudrate: 1000000
     dxl_ids: [1, 2, 3, 4, 5]
     joint_names: [waist, shoulder, elbow, wrist, gripper]
-    joint_signs: [-1.0, -1.0, -1.0, -1.0, -1.0]
+    joint_signs: [1.0, 1.0, 1.0, 1.0, 1.0]
     home_positions: [512, 512, 512, 512, 512]
     moving_speed: 100
     torque_limit: 800

@@ -83,6 +83,11 @@ def generate_launch_description():
             ),
         ),
         DeclareLaunchArgument(
+            'use_suction_cup',
+            default_value='false',
+            description='Activa el modelo de ventosa.',
+        ),
+        DeclareLaunchArgument(
             'start_rviz',
             default_value='true',
             description='Inicia RViz2.',

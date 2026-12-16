@@ -1,6 +1,7 @@
-from setuptools import find_packages, setup
 from glob import glob
 import os
+from setuptools import find_packages, setup
+
 package_name = 'pincher_control'
 
 setup(
@@ -16,8 +17,8 @@ setup(
     package_data={'': ['py.typed']},
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='emmanuelbm',
-    maintainer_email='emmanuelbm@todo.todo',
+    maintainer='extra7_2004',
+    maintainer_email='extra7_2004@todo.todo',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -30,6 +31,7 @@ setup(
             'control_servo = pincher_control.control_servo:main',
             'pincher_gui = pincher_control.pincher_gui:main',
             'scan_dynamixel = pincher_control.scan_dynamixel:main',
+            'joint_state_adapter = pincher_control.joint_state_adapter:main',
         ],
     },
 )

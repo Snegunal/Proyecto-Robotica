@@ -1,3 +1,5 @@
+> **Nota de reorganización:** esta guía conserva la explicación técnica del desarrollo original. Para ejecutar el sistema actual con el Teach Pendant utiliza el [README principal](../README.md) y dominio 42. Las instrucciones de aproximación independiente con dominio 23 corresponden a un ensayo alternativo del proyecto; utiliza solo simulación hasta validar el modelo, referencias y configuración física del controlador consolidado. No ejecutes ambos controladores ni ambos métodos de mando simultáneamente.
+
 # Visión del Pincher P1 · Etapa 1
 
 Para ejecutar el sistema completo y ver el estado actual, consulta el [README del proyecto](../README.md). Las instrucciones de hoja carta y de `link0` describen el montaje anterior. Para operar con la ventosa usa el [montaje de 655 mm](#montaje-final-con-tablero-de-99-mm), que publica en `baseFija_link`.

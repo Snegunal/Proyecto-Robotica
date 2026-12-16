@@ -1,1 +1,0 @@
-ament_prepend_unique_value IGN_GAZEBO_RESOURCE_PATH "$AMENT_CURRENT_PREFIX/share/phantomx_pincher_description"

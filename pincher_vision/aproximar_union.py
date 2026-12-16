@@ -31,9 +31,7 @@ from std_msgs.msg import String, UInt32
 from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
 from visualization_msgs.msg import Marker
 
-ACTIVIDADES = Path(__file__).resolve().parents[1] / 'Inversa/phantom_ws/actividades'
-sys.path.insert(0, str(ACTIVIDADES))
-from cinematica_inversa import cinematica_directa, cinematica_inversa  # noqa: E402
+from cinematica_inversa_vision import cinematica_directa, cinematica_inversa
 
 ARTICULACIONES = ['waist', 'shoulder', 'elbow', 'wrist', 'gripper']
 PREFIJO_VISTA = 'pincher_preview/'
