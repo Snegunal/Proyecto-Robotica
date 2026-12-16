@@ -1137,9 +1137,11 @@ class App:
             "Phantom X100 | Control integral"
         )
 
-        root.geometry("1120x760")
-
-        root.minsize(950, 650)
+        # INTERFAZ RESPONSIVA RASPBERRY
+        ancho = min(1120, max(320, root.winfo_screenwidth() - 24))
+        alto = min(760, max(240, root.winfo_screenheight() - 64))
+        root.geometry(f"{ancho}x{alto}")
+        root.minsize(min(640, ancho), min(420, alto))
 
         self.status = tk.StringVar(
             value="Simulación lista."
@@ -2109,13 +2111,19 @@ class App:
             value="Esperando controlador."
         )
 
-        ttk.Label(
-            self.auto_tab,
+        # Reservar primero el pie de control; nunca queda dentro del scroll.
+        auto_wrap = max(220, min(900, self.root.winfo_screenwidth() - 70))
+        footer = ttk.Frame(self.auto_tab, padding=(6, 2))
+        footer.pack(side="bottom", fill="x")
+
+        controller_label = ttk.Label(
+            footer,
             textvariable=self.auto_controller_status,
-            font=("Arial", 11, "bold"),
+            font=("Arial", 10, "bold"),
             foreground="#174E85",
-            wraplength=950
-        ).pack(side="bottom", pady=5)
+            wraplength=auto_wrap
+        )
+        controller_label.pack(side="bottom", fill="x", pady=2)
 
         self.auto_target = None
         self.auto_future = None
@@ -2157,33 +2165,17 @@ class App:
         ttk.Label(
             self.auto_tab,
             text="PHANTOM X100 | OPERACIÓN AUTOMÁTICA",
-            font=("Arial", 20, "bold")
-        ).pack(pady=(15, 6))
-
-        ttk.Label(
-            self.auto_tab,
-            text="Detección, aproximación, recogida y retirada",
-            font=("Arial", 11)
-        ).pack(pady=5)
-
-        ttk.Label(
-            self.auto_tab,
-            text="OPERACIÓN VIRTUAL Y REAL",
-            font=("Arial", 12, "bold")
-        ).pack(pady=5)
+            font=("Arial", 15, "bold")
+        ).pack(pady=(4, 2))
 
         body = ttk.Frame(
             self.auto_tab,
             padding=10
         )
 
-        body.pack(
-            fill="both",
-            expand=True
-        )
-
-        body.columnconfigure(0, weight=3)
-        body.columnconfigure(1, weight=2)
+        # Empaquetar el cuerpo al final, después de reservar el pie.
+        body.columnconfigure(0, weight=1)
+        body.columnconfigure(1, weight=1)
         body.rowconfigure(0, weight=1)
 
         # ----------------------------------------------------
@@ -2205,6 +2197,8 @@ class App:
 
         self.auto_canvas = tk.Canvas(
             camera,
+            width=260,
+            height=180,
             bg="#17212b",
             highlightthickness=0
         )
@@ -2218,13 +2212,37 @@ class App:
         # PANEL DE CONFIGURACIÓN
         # ----------------------------------------------------
 
-        panel = ttk.Frame(body)
+        # Panel derecho desplazable, independiente de la cámara y los botones.
+        panel_outer = ttk.Frame(body)
+        panel_outer.grid(row=0, column=1, sticky="nsew")
+        panel_outer.columnconfigure(0, weight=1)
+        panel_outer.rowconfigure(0, weight=1)
 
-        panel.grid(
-            row=0,
-            column=1,
-            sticky="nsew"
+        panel_canvas = tk.Canvas(panel_outer, width=380, height=190,
+                                 highlightthickness=0)
+        scroll = ttk.Scrollbar(panel_outer, orient="vertical",
+                               command=panel_canvas.yview)
+        panel_canvas.configure(yscrollcommand=scroll.set)
+        panel_canvas.grid(row=0, column=0, sticky="nsew")
+        scroll.grid(row=0, column=1, sticky="ns")
+
+        panel = ttk.Frame(panel_canvas)
+        panel_window = panel_canvas.create_window(
+            (0, 0), window=panel, anchor="nw"
         )
+
+        def sync_scrollregion(_event=None):
+            panel_canvas.configure(scrollregion=panel_canvas.bbox("all"))
+
+        def sync_panel_width(event):
+            panel_canvas.itemconfigure(panel_window, width=event.width)
+            sync_scrollregion()
+
+        panel.bind("<Configure>", sync_scrollregion)
+        panel_canvas.bind("<Configure>", sync_panel_width)
+        # La barra lateral siempre funciona; no se captura la rueda sobre spinboxes.
+        panel_canvas.bind("<Button-4>", lambda e: panel_canvas.yview_scroll(-1, "units"))
+        panel_canvas.bind("<Button-5>", lambda e: panel_canvas.yview_scroll(1, "units"))
 
         seleccion = ttk.LabelFrame(
             panel,
@@ -2373,63 +2391,62 @@ class App:
         # BOTONES
         # ----------------------------------------------------
 
-        buttons = ttk.Frame(
-            self.auto_tab,
-            padding=8
-        )
-
+        # Botones fijos en dos filas, incluidos DETENER y HOME.
+        buttons = ttk.Frame(footer)
         buttons.pack(fill="x")
+        for column in range(3):
+            buttons.columnconfigure(column, weight=1, uniform="auto")
 
-        ttk.Button(
-            buttons,
-            text="CALCULAR TRAYECTORIA",
-            command=self.calculate_auto
-        ).pack(side="left", padx=5, expand=True, fill="x")
+        for column, (label, callback) in enumerate((
+            ("CALCULAR TRAYECTORIA", self.calculate_auto),
+            ("SIMULAR CICLO", self.simulate_auto),
+            ("EJECUTAR REAL", self.execute_auto_real),
+        )):
+            ttk.Button(buttons, text=label, command=callback).grid(
+                row=0, column=column, padx=2, pady=2, sticky="ew"
+            )
 
-        ttk.Button(
-            buttons,
-            text="SIMULAR CICLO",
-            command=self.simulate_auto
-        ).pack(side="left", padx=5, expand=True, fill="x")
-
-        ttk.Button(
-            buttons,
-            text="EJECUTAR REAL",
-            command=self.execute_auto_real
-        ).pack(side="left", padx=5, expand=True, fill="x")
-
-        ttk.Button(
-            buttons,
-            text="DETENER",
-            command=self.stop_auto
-        ).pack(side="left", padx=5, expand=True, fill="x")
-
-        ttk.Button(
-            buttons,
-            text="HOME",
-            command=self.auto_home
-        ).pack(side="left", padx=5, expand=True, fill="x")
+        ttk.Button(buttons, text="DETENER", command=self.stop_auto).grid(
+            row=1, column=0, columnspan=2, padx=2, pady=2, sticky="ew"
+        )
+        ttk.Button(buttons, text="HOME", command=self.auto_home).grid(
+            row=1, column=2, padx=2, pady=2, sticky="ew"
+        )
 
         # ----------------------------------------------------
         # ESTADO
         # ----------------------------------------------------
 
         ttk.Label(
-            self.auto_tab,
+            footer,
             textvariable=self.auto_status,
-            font=("Arial", 11, "bold"),
-            wraplength=950
-        ).pack(pady=6)
+            font=("Arial", 10, "bold"),
+            wraplength=auto_wrap
+        ).pack(fill="x", pady=1)
 
         ttk.Label(
-            self.auto_tab,
-            textvariable=self.auto_step
-        ).pack(pady=5)
+            footer,
+            textvariable=self.auto_step,
+            wraplength=auto_wrap
+        ).pack(fill="x", pady=1)
 
         ttk.Label(
-            self.auto_tab,
-            text="Recogida automática. Accionamiento de vacío pendiente."
-        ).pack(pady=5)
+            panel,
+            text="Recogida automática. Accionamiento de vacío pendiente.",
+            wraplength=320
+        ).pack(fill="x", pady=3)
+
+        # Actualizar el ancho de los estados al redimensionar.
+        auto_labels = [w for w in footer.winfo_children() if isinstance(w, ttk.Label)]
+        def resize_status(event):
+            wrap = max(180, event.width - 14)
+            for label in auto_labels:
+                label.configure(wraplength=wrap)
+
+        footer.bind("<Configure>", resize_status)
+
+        # El cuerpo utiliza únicamente el espacio restante; el pie queda visible.
+        body.pack(fill="both", expand=True)
 
         self.root.after(
             100,
