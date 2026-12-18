@@ -244,9 +244,6 @@ El solucionador puede iniciar desde hasta 50 semillas: la pose actual, el vector
 
 El Jacobiano del residual se aproxima numéricamente dentro del optimizador de SciPy; no se implementó un controlador diferencial de velocidades por inversión directa del Jacobiano. La solución se rechaza si no alcanza ambas tolerancias.
 
-![Comparación de ramas de solución para un mismo objetivo y resultados del ensayo de semillas de la inversa numérica](imagenes/cinematica_inversa_numerica.png)
-
-*Figura 8. Incorporar las configuraciones de codo/base encontradas y la comparación de convergencia presentada en la sustentación, identificando los objetivos, unidades y condiciones real/virtual.*
 
 ### 5.4. Análisis de la decisión de implementación
 
