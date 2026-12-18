@@ -1258,17 +1258,4 @@ Nuestra responsabilidad como equipo no termina cuando el sistema funciona, sino 
 - OpenCV, documentación de procesamiento de imágenes, contornos y transformaciones geométricas: https://docs.opencv.org/
 - Spong, M. W., Hutchinson, S. y Vidyasagar, M. *Robot Modeling and Control*. Wiley, 2006.
 
-### 17.3. Responsabilidades y bitácora
 
-Los integrantes se identifican al inicio del documento. Los cambios de software y la reorganización pueden consultarse en el historial de commits y en `documentacion/CAMBIOS.md`. Para la entrega académica se requiere complementar la atribución individual con la información confirmada por el equipo (no asignar funciones sin verificar la autoría).
-
-| Responsabilidad | Evidencia de contribución a completar por el equipo |
-|---|---|
-| Modelado, coordenadas y cinemática | Identificar responsable(s), desarrollo matemático, archivos y validaciones. |
-| Control DYNAMIXEL y trayectorias | Identificar responsable(s), cambios de código y pruebas. |
-| Visión y calibración | Identificar responsable(s), muestras, calibración y ensayos. |
-| Teach Pendant e integración | Identificar responsable(s), interfaz, mensajes y secuencias. |
-| Herramienta y vacío | Identificar responsable(s), diseño/montaje y pruebas de accionamiento. |
-| Validación y documentación | Identificar responsable(s), evidencia, registros y participación en la demostración. |
-
-**Nota de cierre documental:** las figuras apuntan a archivos en la carpeta `imagenes/` con nombres previstos para las capturas y fotografías propias. Subir esos recursos, agregar enlaces de video, completar contribuciones individuales y anexar registros cuantitativos cuando estén disponibles. El contenido distingue explícitamente los resultados reportados y las validaciones pendientes.
