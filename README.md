@@ -272,9 +272,6 @@ $$
 
 Si alguno de los objetivos no tiene solución o el cambio de una articulación entre puntos supera 20°, el programa rechaza la trayectoria lineal, evitando cambios bruscos de rama. El camino cartesiano es aproximado entre los puntos discretizados; no se garantiza una recta exacta bajo seguimiento físico.
 
-![Comparación del recorrido del TCP en un movimiento PTP y en un movimiento LIN entre los mismos puntos](imagenes/comparacion_ptp_lin.png)
-
-*Figura 9. Incorporar dos trayectorias obtenidas en simulación o un esquema basado en los recorridos calculados del robot.*
 
 ### 6.3. Interpolación PCHIP
 
