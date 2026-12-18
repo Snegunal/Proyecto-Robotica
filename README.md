@@ -659,22 +659,24 @@ Los parámetros correspondientes al montaje final se encuentran en [`montaje_655
 
 La homografía relaciona las coordenadas de la imagen $(u,v)$ con las coordenadas métricas del plano de trabajo $(X,Y)$.
 
-$$
+```math
 \begin{bmatrix}
-\tilde X\\
-\tilde Y\\
+\tilde{X}\\
+\tilde{Y}\\
 w
 \end{bmatrix}
-
+=
 \begin{bmatrix}
 h_{11}&h_{12}&h_{13}\\
 h_{21}&h_{22}&h_{23}\\
 h_{31}&h_{32}&h_{33}
 \end{bmatrix}
 \begin{bmatrix}
-u\\v\\1
+u\\
+v\\
+1
 \end{bmatrix}
-$$
+```
 
 Las coordenadas cartesianas se obtienen mediante:
 
