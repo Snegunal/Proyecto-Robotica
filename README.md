@@ -153,9 +153,6 @@ En el modelo geométrico de [cinematica_inversa_vision.py](pincher_vision/cinema
 
 La diferencia vectorial entre ambos TCP tiene una magnitud aproximada de 77,8 mm. Esto muestra por qué no basta con ejecutar la misma inversa de la pinza después del cambio de herramienta: el punto de contacto y, por tanto, la posición que debe alcanzar la muñeca son distintos. Ese valor es una diferencia geométrica nominal, no una medición experimental del error de recogida.
 
-![Comparación de los modelos de la pinza original y la ventosa, incluyendo el desplazamiento axial y radial del TCP](imagenes/comparacion_tcp_ventosa.png)
-
-*Figura 6. Incorporar el esquema con las dimensiones y el montaje de la herramienta que sustentan los valores de la tabla.*
 
 La geometría del CAD no garantiza el sellado, la carga admisible ni la ausencia de colisiones. El contacto real, la masa de la herramienta y los límites físicos deben verificarse experimentalmente.
 
