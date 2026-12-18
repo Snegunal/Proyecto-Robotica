@@ -6,7 +6,7 @@
 
 ![Fotografía general de la estación 1 con el PhantomX Pincher P1, cámara cenital, tablero de recogida y herramienta de vacío](imagenes/estacion_pincher_p1.jpg)
 
-*Figura 1. Montaje físico de la estación. Incorporar una fotografía propia que permita identificar el robot, la cámara y la superficie de trabajo.*
+*Figura 1. Montaje físico de la estación.*
 
 ## Integrantes
 
