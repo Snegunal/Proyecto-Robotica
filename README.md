@@ -965,10 +965,6 @@ $$
 
 donde $d_\perp$ es la distancia perpendicular de la línea de acción del peso al eje de giro. El torque total demanda además considerar pesos de eslabones y herramienta, postura, aceleración, rozamiento y pérdidas. Una extensión mayor puede aumentar la demanda sobre hombro y codo; la validez cinemática no garantiza capacidad dinámica.
 
-![Secuencia real o diagrama de una postura extendida del manipulador que evidencie el brazo de palanca de la herramienta y la pieza](imagenes/limitacion_torque.png)
-
-*Figura 24. Incorporar fotografía o esquema del caso observado y del brazo de palanca perpendicular. No incluir un valor de torque sin medición o cálculo sustentado.*
-
 El AX-12A dispone de mecanismos de alarma y protección. La pérdida de fuerza observada es compatible con una posible condición de sobrecarga, pero no se dispone de un registro de diagnóstico que permita confirmar la causa específica. Debe verificarse antes de reanudar una prueba. No se propone eliminar límites o protecciones para alcanzar una postura.
 
 ### 13.4. Indicadores y evaluación cuantitativa pendiente
