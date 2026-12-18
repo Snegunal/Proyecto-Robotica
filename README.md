@@ -327,9 +327,6 @@ $$
 
 El controlador establece de forma predeterminada `moving_speed=100` en unidades propias del AX-12A y lee las posiciones a 20 Hz nominales. Esto es diferente del límite de 15°/s usado por la planificación. El bus está configurado para cinco canales (IDs 1 a 5), mientras que la secuencia automática publica los cuatro ejes del brazo.
 
-![Esquema del computador, adaptador DYNAMIXEL, bus de motores y retorno de posición, junto con el montaje físico](imagenes/control_dynamixel.png)
-
-*Figura 11. Incorporar fotografía o esquema de la comunicación física y un ejemplo del intercambio de consignas y posiciones medidas.*
 
 ### 7.2. Realimentación y condiciones de supervisión
 
@@ -801,7 +798,7 @@ La interfaz genera `teach_pendant/poses_phantom.json` al guardar poses y `teach_
 
 ![Captura de la función JOG & TEACH con poses de entrega guardadas o fotografía de las configuraciones enseñadas](imagenes/poses_ensenadas.png)
 
-*Figura 18. Incorporar evidencias de las poses de referencia realmente usadas, con sus nombres o configuraciones articulares.*
+*Figura 18. Poses de referencia usadas*
 
 ## 11. Sistema de vacío
 
