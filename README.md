@@ -840,28 +840,7 @@ El proceso de operación automática aprovecha las detecciones de visión para c
 
 ![Captura del Teach Pendant en operación automática mostrando la clase de accesorio, coordenadas, compensación XYZ, alturas, inclinación y botones de cálculo y ejecución](imagenes/teach_pendant_automatico.jpeg)
 
-*Figura 21. Incorporar la interfaz real de la rutina automática y los campos que parametrizan el recorrido.*
-
-```mermaid
-flowchart TD
-    I["Seleccionar clase y capturar detección"] --> V{"Detección válida y reciente?"}
-    V -->|No| E["Informar rechazo y volver a capturar"]
-    V -->|Sí| P["Aplicar compensaciones XYZ y parámetros"]
-    P --> K["Generar cuatro objetivos cartesianos"]
-    K --> IK["Resolver IK y planificar etapas PTP/LIN"]
-    IK --> S{"Plan válido?"}
-    S -->|No| E2["Revisar ajustes, alcance o límites"]
-    S -->|Sí| M["Visualizar plan virtual"]
-    M --> R["Para ejecutar en real: recalcular desde la pose medida"]
-    R --> C{"Torque, conexión, pose inicial y pieza válidos?"}
-    C -->|No| E2
-    C -->|Sí| X["Publicar posiciones y supervisar seguimiento"]
-    X --> F{"Movimiento confirmado?"}
-    F -->|No| A["Interrumpir y revisar el estado"]
-    F -->|Sí| T["Poses enseñadas de transferencia · validación pendiente del ciclo integral"]
-```
-
-La función `get_auto_detection()` exige imagen y detecciones con antigüedad máxima de 2 s, clase seleccionada, pieza acostada, marco `baseFija_link`, XY finito y similitud de al menos 0,80. Si hay varias candidatas válidas de la misma clase, escoge la de mayor similitud. El umbral interno del clasificador de visión es 0,82.
+*Figura 21. Interfaz de rutina automática.*
 
 ### 12.2. Generación del recorrido de recogida
 
