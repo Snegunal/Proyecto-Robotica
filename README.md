@@ -210,7 +210,7 @@ Si $|D|>1$, esa rama no tiene solución real. En el código también se evalúa 
 
 ![Esquema geométrico de la inversa analítica con L1, L2, L3, proyecciones de ventosa, centro de muñeca y ángulos](imagenes/cinematica_inversa_analitica.png)
 
-*Figura 7. Incorporar el diagrama y desarrollo matemático propio de la cinemática analítica, incluyendo la corrección por ventosa.*
+*Figura 7. Diagrama y desarrollo matemático propio de la cinemática analítica, con corrección por ventosa.*
 
 Código asociado: [cinematica_inversa_vision.py](pincher_vision/cinematica_inversa_vision.py). Este archivo se conserva como desarrollo geométrico y se utiliza en el ensayo [aproximar_union.py](pincher_vision/aproximar_union.py), no como solucionador principal del Teach Pendant definitivo.
 
