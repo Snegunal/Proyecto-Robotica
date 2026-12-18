@@ -838,7 +838,7 @@ La liberación mediante el simple apagado o inversión de giro de la bomba no se
 
 El proceso de operación automática aprovecha las detecciones de visión para construir un objetivo de recogida. El operador selecciona el tipo de pieza, captura sus coordenadas y define los parámetros de la trayectoria.
 
-![Captura del Teach Pendant en operación automática mostrando la clase de accesorio, coordenadas, compensación XYZ, alturas, inclinación y botones de cálculo y ejecución](imagenes/teach_pendant_automatico.jpeg)
+![Captura del Teach Pendant en operación automática mostrando la clase de accesorio, coordenadas, compensación XYZ, alturas, inclinación y botones de cálculo y ejecución](imagenes/teach_pendant_automatico.png)
 
 *Figura 21. Interfaz de rutina automática.*
 
