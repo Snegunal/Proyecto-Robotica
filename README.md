@@ -93,26 +93,9 @@ La línea contempla el modo C de clasificación (receta C0) y el modo E de clasi
 
 ROS 2 desacopla los programas mediante tópicos y servicios. El Teach Pendant coordina los movimientos: recibe detecciones, calcula configuraciones y trayectorias, publica referencias de posición y recibe el estado de los ejes reales.
 
-```mermaid
-flowchart TD
-    CAM["Cámara Logitech"] --> V4L["v4l2_camera"]
-    V4L -->|/image_raw| VIS["pincher_vision · OpenCV"]
-    V4L -->|/image_raw| HMI["Teach Pendant"]
-    VIS -->|/pincher/vision/piezas| HMI
-    HMI -->|/pincher/command| CTRL["pincher_controller · DYNAMIXEL SDK"]
-    CTRL -->|/pincher/joint_states_raw| HMI
-    HMI -->|/pincher/torque_enable| CTRL
-    CTRL <-->|Bus serie| ROBOT["Manipulador AX-12A"]
-    HMI -->|/joint_states| RSP["robot_state_publisher"]
-    RSP -->|/tf y /tf_static| RVIZ["RViz 2"]
-    RSP -->|/robot_description| RVIZ
-    HMI -. integración por validar .-> VAC["Raspberry Pi · control de vacío"]
-    VAC --> PUMP["Driver, bomba y ventosa"]
-```
-
 ![Grafo de comunicaciones ROS 2 obtenido durante la ejecución del sistema y anotaciones de nodos y tópicos](imagenes/grafo_ros2.png)
 
-*Figura 3. Incorporar captura del grafo ROS 2 real (por ejemplo, rqt_graph), indicando que el vacío se probó de manera aislada si no aparece conectado.*
+*Figura 3. grafo de las comunicaciones de ROS2.*
 
 | Tópico o servicio | Tipo | Emisor → receptor | Función |
 |---|---|---|---|
@@ -131,39 +114,6 @@ flowchart TD
 El mando de posición se publica repetidamente como tópico (periodo nominal de 50 ms). La habilitación de torque se maneja como servicio porque corresponde a una solicitud puntual cuya respuesta debe comprobarse. Una interfaz equivalente ON/OFF para el vacío fue considerada, pero no está integrada al Teach Pendant publicado; no se debe interpretar el grafo conceptual como una implementación confirmada de ese servicio.
 
 Los procesos locales emplean `ROS_DOMAIN_ID=42` y `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`. Esta configuración limita el descubrimiento al mismo computador. Una Raspberry Pi separada necesita un mecanismo de conexión adecuado; no basta con compartir el identificador de dominio si se mantiene el descubrimiento local.
-
-### 3.3. Organización actual del repositorio
-
-```text
-Proyecto-Robotica/
-├── documentacion/                  # Enunciado, registro de cambios y TF
-├── imagenes/                       # Fotografías, capturas y diagramas del README
-├── phantom_ws/
-│   ├── diagnostico/
-│   └── src/
-│       ├── pincher_control/
-│       ├── pincher_description/
-│       └── phantomx_pincher_description/
-├── pincher_vision/
-│   ├── vision.py
-│   ├── config.yaml
-│   ├── montaje_655.yaml
-│   ├── plantillas.json
-│   ├── cinematica_inversa_vision.py
-│   ├── aproximar_union.py
-│   ├── receptor_vision.py
-│   └── README.md
-├── teach_pendant/
-│   ├── teach_pendant.py
-│   └── limites_phantom.json
-├── CONTEXTO_IA.md                  # Contexto histórico del desarrollo
-├── COLCON_IGNORE
-├── .gitignore
-├── Proyecto Final Robótica 2026-II.pdf
-└── README.md
-```
-
-El único workspace operativo es `phantom_ws`. El programa que integra los subsistemas es [teach_pendant.py](teach_pendant/teach_pendant.py), anteriormente denominado `control_integral_auto_real_fluido.py`. Los archivos de poses y compensaciones que se generan durante la operación son locales al montaje, por lo que deben verificarse antes de reutilizarlos.
 
 ## 4. Modelado del manipulador y herramienta
 
