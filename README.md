@@ -665,7 +665,7 @@ $$
 \tilde Y\\
 w
 \end{bmatrix}
-=
+
 \begin{bmatrix}
 h_{11}&h_{12}&h_{13}\\
 h_{21}&h_{22}&h_{23}\\
