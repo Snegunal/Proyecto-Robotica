@@ -121,7 +121,7 @@ Los procesos locales emplean `ROS_DOMAIN_ID=42` y `ROS_AUTOMATIC_DISCOVERY_RANGE
 
 El P1 es un manipulador serial con cuatro grados de libertad de posicionamiento y orientación restringida. Sus articulaciones son base (`waist`), hombro (`shoulder`), codo (`elbow`) y muñeca (`wrist`). El controlador puede gestionar un quinto canal `gripper`, pero las trayectorias del Teach Pendant sólo utilizan los cuatro ejes del brazo; el efector empleado para esta tarea es una ventosa.
 
-![Fotografía del manipulador real con flechas que identifiquen la base, hombro, codo, muñeca y ventosa](imagenes/articulaciones_pincher.jpg)
+![Fotografía del manipulador real con flechas que identifiquen la base, hombro, codo, muñeca y ventosa](imagenes/articulaciones_pincher.png)
 
 *Figura 4. Identificar los cuatro ejes activos y el punto central de la herramienta (TCP) sobre el montaje real.*
 
