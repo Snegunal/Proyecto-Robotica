@@ -403,7 +403,7 @@ flowchart TD
     E --> J["Planificación del movimiento"]
 ```
 
-![Montaje físico de la cámara y superficie de recogida](imagenes/montaje_camara.jpg)
+![Montaje físico de la cámara y superficie de recogida](imagenes/montaje_camara.jpeg)
 
 *Montaje cenital del sistema de visión y zona de trabajo del Pincher P1.*
 
@@ -511,8 +511,6 @@ La normalización permite representar las siluetas en una matriz de 65 × 65 pí
 
 Este procedimiento reduce la dependencia respecto a la posición y al tamaño aparente de la pieza en la imagen.
 
-![Siluetas normalizadas de codo, tee y unión](imagenes/plantillas_vision.png)
-
 #### Generación de rotaciones
 
 Para reconocer accesorios colocados en diferentes orientaciones, se generan digitalmente variantes de cada plantilla mediante rotaciones de 5°.
@@ -543,8 +541,6 @@ $$
 
 No es necesario capturar una imagen independiente para cada orientación, debido a que las rotaciones se generan internamente.
 
-![Banco de rotaciones de una plantilla](imagenes/rotaciones_plantillas.png)
-
 Las rotaciones permiten reconocer cambios de orientación dentro del plano de la imagen. No garantizan el reconocimiento de nuevas posturas tridimensionales o reflexiones de figuras asimétricas.
 
 #### Métrica de similitud IoU
@@ -570,8 +566,6 @@ $$
 De esta manera se rechazan detecciones con baja similitud o clasificaciones ambiguas.
 
 El resultado de IoU representa una similitud geométrica y no una probabilidad estadística de clasificación correcta.
-
-![Comparación geométrica entre una detección y una plantilla](imagenes/comparacion_iou.png)
 
 ### 8.5. Selección del punto de recogida
 
@@ -606,7 +600,6 @@ Las uniones de pie no generan una coordenada métrica válida de recogida. El si
 
 El punto calculado representa una superficie candidata para la ventosa, pero no garantiza por sí solo un sellado neumático adecuado.
 
-![Puntos de recogida calculados para los diferentes accesorios](imagenes/puntos_recogida.png)
 
 ### 8.6. Comunicación de las detecciones mediante ROS 2
 
@@ -661,8 +654,6 @@ Los parámetros correspondientes al montaje final se encuentran en [`montaje_655
 | Borde de referencia X | 25 mm |
 | Centro de la ROI | (328,342) px |
 | Radio de la ROI | 89 px |
-
-![Tablero utilizado para la calibración geométrica](imagenes/calibracion_tablero.png)
 
 ### 9.2. Cálculo de la homografía
 
@@ -720,8 +711,6 @@ H = cv2.getPerspectiveTransform(
     puntos_fisicos
 )
 ```
-
-![Correspondencias entre el plano de imagen y el plano físico](imagenes/homografia_calibracion.png)
 
 ### 9.3. Integración con el manipulador
 
