@@ -419,70 +419,260 @@ Al iniciar el controlador real se deja el torque deshabilitado y no se ordena HO
 
 ## 8. Visión artificial
 
-### 8.1. Propósito y adquisición
+El sistema de visión tiene como objetivo identificar, clasificar y localizar tres tipos de accesorios de PVC
+de ½ pulgada: codos, tees y uniones.
 
-El sistema de percepción identifica tres clases de accesorios de PVC de ½ pulgada: **codo, tee y unión**. Su finalidad no es solamente reconocer la clase, sino proporcionar un punto de recogida interior a la pieza que pueda utilizarse como objetivo cartesiano.
+La implementación utiliza técnicas de visión artificial clásica mediante Python, OpenCV y NumPy, integradas en la arquitectura de comunicación ROS 2. El reconocimiento se basa en el procesamiento digital de imágenes y la comparación geométrica de siluetas.
 
-La cámara Logitech, montada por encima de la zona de recogida, publica imágenes de 640 × 480 píxeles por el tópico `/image_raw`. El nodo de visión [vision.py](pincher_vision/vision.py) recibe el mensaje ROS, convierte la imagen a una matriz BGR mediante `cv_bridge` y realiza el procesamiento en OpenCV.
+### 8.1. Arquitectura del sistema de visión
 
-![Imagen de entrada de la cámara Logitech con un codo, una tee y una unión acostados y separados sobre el fondo del montaje](imagenes/accesorios_vision.jpg)
+Para la adquisición de imágenes se empleó una cámara Logitech USB, ubicada sobre la superficie de trabajo del manipulador.
 
-*Figura 12. Incorporar una captura original de la cámara con las tres clases que se busca reconocer.*
+La comunicación entre la cámara y el sistema se realiza mediante el nodo `v4l2_camera_node`, encargado de adquirir y publicar imágenes en ROS 2.
 
-### 8.2. Segmentación y procesamiento clásico de imágenes
+| Parámetro | Configuración |
+|---|---|
+| Resolución | 640 × 480 píxeles |
+| Formato de adquisición | YUYV |
+| Altura de montaje | 655 mm |
+| Interfaz física | USB |
+| Tópico de imágenes | `/image_raw` |
+| Tipo de mensaje | `sensor_msgs/msg/Image` |
+| Biblioteca de procesamiento | OpenCV |
 
-La estrategia empleada se basa en visión artificial clásica: se definen operaciones explícitas de procesamiento, extracción de contornos y comparación geométrica. No se entrenó una red neuronal.
+El nodo `pincher_vision` se suscribe al tópico de imágenes y utiliza CvBridge para convertir los mensajes de ROS 2 en matrices de NumPy compatibles con OpenCV, empleando la codificación BGR de 8 bits.
 
 ```mermaid
-flowchart LR
-    A["Imagen BGR"] --> B["Escala de grises"]
-    B --> C["Umbral binario"]
-    C --> D["Apertura morfológica 3 × 3"]
-    D --> E["Contornos de piezas"]
-    E --> F["Silueta normalizada 65 × 65"]
-    F --> G["Comparación IoU"]
-    G --> H["Clase, similitud y punto interior"]
+flowchart TD
+    A["Cámara Logitech USB"] --> B["Linux / V4L2"]
+    B --> C["v4l2_camera_node"]
+    C -->|/image_raw| D["pincher_vision"]
+    C -->|/image_raw| E["Teach Pendant"]
+    D --> F["CvBridge"]
+    F --> G["Matriz NumPy BGR"]
+    G --> H["Procesamiento OpenCV"]
+    H --> I["Clasificación y localización"]
+    I -->|/pincher/vision/piezas| E
+    E --> J["Planificación del movimiento"]
 ```
 
-1. **Escala de grises:** reduce la información de color a intensidades.
-2. **Umbralizado:** separa las piezas claras del fondo oscuro utilizando el valor de umbral del montaje (200 en `montaje_655.yaml`).
-3. **Apertura morfológica:** mediante erosión seguida de dilatación con un núcleo de 3 × 3, reduce pequeñas regiones y ruido.
-4. **Contornos:** conserva regiones con un área de al menos 300 px² y hasta 35 % del cuadro; descarta objetos que tocan los bordes.
-5. **Normalización:** cada silueta se representa como una máscara binaria de 65 × 65 píxeles.
-6. **Clasificación:** la silueta se compara con variantes rotadas de las plantillas de cada clase.
+![Montaje físico de la cámara y superficie de recogida](imagenes/montaje_camara.jpg)
 
-![Secuencia de imágenes del procesamiento: imagen de entrada, escala de grises, máscara binaria, apertura morfológica, contorno y máscara normalizada](imagenes/procesamiento_imagenes.png)
+*Montaje cenital del sistema de visión y zona de trabajo del Pincher P1.*
 
-*Figura 13. Incorporar las etapas obtenidas del mismo cuadro real, para mostrar el efecto de cada operación.*
+### 8.2. Organización del código
 
-### 8.3. Comparación de siluetas
+Los archivos correspondientes al sistema de visión se encuentran en el directorio [`pincher_vision/`](pincher_vision/).
 
-Las muestras de referencia se conservan en [plantillas.json](pincher_vision/plantillas.json). Se genera un banco con variantes de las siluetas rotadas cada 5°, lo que reduce la dependencia de la orientación de las piezas sobre el tablero. Se utiliza la intersección sobre unión (IoU):
+| Archivo | Función |
+|---|---|
+| [`vision.py`](pincher_vision/vision.py) | Adquisición, procesamiento, clasificación y localización de piezas. |
+| [`plantillas.json`](pincher_vision/plantillas.json) | Almacenamiento de siluetas de referencia. |
+| [`montaje_655.yaml`](pincher_vision/montaje_655.yaml) | Parámetros del montaje y calibración geométrica final. |
+| [`config.yaml`](pincher_vision/config.yaml) | Configuración de los montajes preliminares. |
+| [`receptor_vision.py`](pincher_vision/receptor_vision.py) | Recepción y comprobación de detecciones. |
+| [`cinematica_inversa_vision.py`](pincher_vision/cinematica_inversa_vision.py) | Desarrollo de cinemática inversa analítica. |
+| [`aproximar_union.py`](pincher_vision/aproximar_union.py) | Ensayos independientes de aproximación del manipulador. |
+
+El archivo `vision.py` constituye el núcleo del sistema de percepción. Los archivos de cinemática y aproximación corresponden a desarrollos complementarios realizados durante la integración con el manipulador.
+
+### 8.3. Procesamiento digital de imágenes
+
+El algoritmo se divide en seis etapas principales:
+
+```mermaid
+flowchart TD
+    A["1. Adquisición y conversión de formato"]
+    B["2. Preprocesamiento y segmentación"]
+    C["3. Extracción de contornos"]
+    D["4. Normalización y reconocimiento"]
+    E["5. Selección del punto de recogida"]
+    F["6. Transformación de coordenadas"]
+    G["Publicación de detecciones en ROS 2"]
+
+    A --> B --> C --> D --> E --> F --> G
+
+    H["plantillas.json"] --> D
+    I["montaje_655.yaml"] --> B
+    I --> F
+```
+
+#### Conversión a escala de grises
+
+La imagen original posee tres canales de color, representados mediante una matriz de dimensiones 480 × 640 × 3.
+
+Debido a que las piezas se identifican principalmente mediante su geometría, la imagen se convierte a escala de grises, reduciendo la información a una matriz bidimensional de intensidades.
 
 $$
-\mathrm{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}
+I=0.299R+0.587G+0.114B
 $$
 
-Se selecciona la clase cuya mejor variante presenta la mayor similitud. Para aceptar una clase se exige un IoU de al menos 0,82 y una diferencia mínima de 0,055 respecto a la segunda clase candidata. Cuando no se cumplen estas condiciones, se marca como incierta. La similitud IoU mide el parecido geométrico de las máscaras; no equivale a una probabilidad estadística de acierto.
+#### Segmentación por umbralización
 
-### 8.4. Selección del punto de recogida
+Se realiza una segmentación binaria para separar las piezas claras del fondo oscuro.
 
-No todas las piezas pueden agarrarse en el centroide de su contorno. En un codo el centro geométrico puede coincidir con el espacio exterior de la pieza; en una tee no siempre corresponde al ramal adecuado para la ventosa.
+$$
+B(u,v)=
+\begin{cases}
+255, & I(u,v)>T \\
+0, & I(u,v)\leq T
+\end{cases}
+$$
 
-- **Unión acostada y codo:** `punto_interior()` selecciona un punto interior próximo al centroide, favoreciendo zonas alejadas del borde.
-- **Tee:** `centro_ramal_tee()` busca un punto sobre el tubo perpendicular, evitando que el objetivo quede fuera de una zona de contacto útil.
-- **Unión de pie:** se reconoce por su anillo y abertura central oscura. Se marca como pieza que requiere reorientación y no se publica un objetivo XY de recogida.
-- Si la clasificación o el punto son dudosos, se conserva la indicación visual pero se evita publicar una coordenada métrica válida.
+En el montaje final se configuró un umbral inicial de intensidad de 200, ajustable desde la interfaz de visión.
 
-![Capturas de las detecciones reales con contorno, clase, porcentaje de similitud y cruz de punto de recogida para las tres piezas y una unión de pie](imagenes/detecciones_vision.png)
+#### Procesamiento morfológico
 
-*Figura 14. Incorporar capturas propias del detector, mostrando especialmente la diferencia entre el punto de la tee y el centroide geométrico, y el caso rechazado de unión de pie.*
+Para reducir el ruido de la segmentación se aplica una apertura morfológica con un elemento estructurante de 3 × 3 píxeles.
 
-### 8.5. Interfaz ROS 2
+Esta operación combina una erosión seguida de una dilatación:
 
-El detector publica un mensaje `std_msgs/msg/String` en `/pincher/vision/piezas` cuyo campo `data` contiene un objeto JSON. La estructura contiene el estado de la detección, el sistema de referencia y las observaciones del cuadro.
+$$
+A\circ K=(A\ominus K)\oplus K
+$$
 
-Ejemplo ilustrativo del formato (los números no son una nueva medición):
+La apertura permite eliminar pequeñas regiones aisladas y conservar aproximadamente la geometría de las piezas.
+
+#### Extracción y filtrado de contornos
+
+Se utiliza la función `cv2.findContours()` para identificar los contornos externos de las regiones segmentadas.
+
+Los contornos se filtran mediante los siguientes criterios:
+
+| Criterio | Valor |
+|---|---|
+| Área mínima | 300 px² |
+| Área máxima | 35 % de la imagen |
+| Contornos cortados por los bordes | Rechazados |
+| Centro de la región de interés | (328, 342) px |
+| Radio de la región de interés | 89 px |
+
+La región de interés (ROI) delimita los puntos candidatos para la recogida, aunque no sustituye la validación cinemática del robot ni la comprobación de colisiones.
+
+![Etapas del procesamiento digital de imágenes](imagenes/procesamiento_imagenes.png)
+
+*Secuencia de procesamiento: imagen original, escala de grises,
+segmentación binaria, apertura morfológica y extracción de contornos.*
+
+### 8.4. Reconocimiento geométrico mediante plantillas
+
+El reconocimiento se realiza comparando las siluetas detectadas con plantillas de referencia de las tres clases de accesorios.
+
+Inicialmente, se captura una pieza representativa de cada clase.Su contorno se extrae, normaliza y almacena como una máscara binaria.
+
+La normalización permite representar las siluetas en una matriz de 65 × 65 píxeles, con centro en (32,32) y radio de referencia de 29 píxeles.
+
+Este procedimiento reduce la dependencia respecto a la posición y al tamaño aparente de la pieza en la imagen.
+
+![Siluetas normalizadas de codo, tee y unión](imagenes/plantillas_vision.png)
+
+#### Generación de rotaciones
+
+Para reconocer accesorios colocados en diferentes orientaciones, se generan digitalmente variantes de cada plantilla mediante rotaciones de 5°.
+
+La transformación de rotación bidimensional está dada por:
+
+$$
+R(\theta)=
+\begin{bmatrix}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta
+\end{bmatrix}
+$$
+
+Las rotaciones se realizan alrededor del centro de la plantilla:
+
+$$
+p'=R(\theta)(p-p_c)+p_c
+$$
+
+| Parámetro | Valor |
+|---|---|
+| Incremento angular | 5° |
+| Intervalo de rotación | 0° a 355° |
+| Variantes por clase | 72 |
+| Clases de accesorios | 3 |
+| Total de variantes | 216 |
+
+No es necesario capturar una imagen independiente para cada orientación, debido a que las rotaciones se generan internamente.
+
+![Banco de rotaciones de una plantilla](imagenes/rotaciones_plantillas.png)
+
+Las rotaciones permiten reconocer cambios de orientación dentro del plano de la imagen. No garantizan el reconocimiento de nuevas posturas tridimensionales o reflexiones de figuras asimétricas.
+
+#### Métrica de similitud IoU
+
+La clasificación se realiza mediante Intersection over Union (IoU), que mide el grado de superposición entre dos máscaras binarias.
+
+$$
+IoU(A,B)=\frac{|A\cap B|}{|A\cup B|}
+$$
+
+El algoritmo compara la silueta detectada con las variantes de cada clase y selecciona la mayor similitud obtenida.
+
+Para aceptar una clasificación se deben cumplir dos condiciones:
+
+$$
+S_{\mathrm{mejor}}\geq 0.82
+$$
+
+$$
+S_{\mathrm{mejor}}-S_{\mathrm{segunda}}\geq 0.055
+$$
+
+De esta manera se rechazan detecciones con baja similitud o clasificaciones ambiguas.
+
+El resultado de IoU representa una similitud geométrica y no una probabilidad estadística de clasificación correcta.
+
+![Comparación geométrica entre una detección y una plantilla](imagenes/comparacion_iou.png)
+
+### 8.5. Selección del punto de recogida
+
+La identificación de la clase no es suficiente para realizar una operación de manipulación. También se requiere determinar un punto adecuado para colocar la ventosa.
+
+El centroide geométrico puede encontrarse cerca de un borde o fuera de la superficie útil de una pieza cóncava.
+
+Por esta razón se utiliza la transformada de distancia:
+
+$$
+D(p)=\min_{b\in B}\|p-b\|
+$$
+
+Donde $p$ representa un píxel interior de la pieza y $B$ representa el conjunto de píxeles del fondo.
+
+Se consideran candidatos los puntos cuya distancia al borde cumple:
+
+$$
+D(p)\geq 0.8D_{\max}
+$$
+
+Entre estos candidatos se selecciona un punto próximo al centroide. Adicionalmente, se establecieron criterios particulares para cada tipo de accesorio:
+
+| Accesorio | Estrategia |
+|---|---|
+| Codo | Selección de un punto interior mediante transformada de distancia. |
+| Unión acostada | Selección de un punto interior alejado de los bordes. |
+| Tee | Identificación del ramal perpendicular para localizar el punto de recogida. |
+| Unión de pie | Reconocimiento de la geometría anular y solicitud de reorientación. |
+
+Las uniones de pie no generan una coordenada métrica válida de recogida. El sistema indica que requieren una reorientación previa.
+
+El punto calculado representa una superficie candidata para la ventosa, pero no garantiza por sí solo un sellado neumático adecuado.
+
+![Puntos de recogida calculados para los diferentes accesorios](imagenes/puntos_recogida.png)
+
+### 8.6. Comunicación de las detecciones mediante ROS 2
+
+El nodo de visión recibe las imágenes y publica las observaciones obtenidas mediante dos tópicos principales:
+
+| Tópico | Tipo de mensaje | Operación |
+|---|---|---|
+| `/image_raw` | `sensor_msgs/msg/Image` | Suscripción |
+| `/pincher/vision/piezas` | `std_msgs/msg/String` | Publicación |
+
+Los resultados del procesamiento se estructuran mediante JSON.
+
+Ejemplo:
 
 ```json
 {
@@ -490,82 +680,140 @@ Ejemplo ilustrativo del formato (los números no son una nueva medición):
   "marco_xy": "baseFija_link",
   "piezas": [
     {
-      "clase": "tee",
+      "clase": "codo",
       "postura": "acostada",
-      "similitud": 0.902,
-      "uv_px": [328, 342],
-      "xy_mm": [96.8, 0.0],
+      "similitud": 0.94,
+      "uv_px": [350, 370],
+      "xy_mm": [75.4, -15.2],
       "requiere_reorientacion": false
     }
   ]
 }
 ```
+El Teach Pendant recibe las detecciones, comprueba su validez y utiliza las coordenadas físicas como entrada para la planificación de movimientos.
 
-La interfaz rechaza mensajes sin detecciones, antiguos, de un marco incorrecto, con piezas no aptas o con valores no finitos. El detector publica listas vacías al perder la imagen o dejar de detectar piezas para evitar la reutilización de observaciones antiguas.
+El nodo de visión no controla directamente los actuadores, manteniendo una separación entre percepción, planificación y control.
 
-| Función | Responsabilidad |
+![Detección de accesorios en la ventana de OpenCV](imagenes/detecciones_vision.png)
+
+# 9. Calibración y localización
+
+### 9.1. Calibración geométrica del montaje
+
+Para convertir las posiciones de las piezas desde píxeles hasta coordenadas físicas se empleó una transformación proyectiva denominada homografía.
+
+La calibración se realizó mediante un tablero cuadrado de dimensiones conocidas, ubicado respecto al sistema de referencia del manipulador.
+
+Los parámetros correspondientes al montaje final se encuentran en [`montaje_655.yaml`](pincher_vision/montaje_655.yaml).
+
+| Parámetro | Valor |
 |---|---|
-| `contornos()` | Segmentar y seleccionar contornos válidos. |
-| `silueta()` y `banco()` | Normalizar y generar variantes de las plantillas. |
-| `clasificar()` | Calcular similitud IoU y seleccionar clase o rechazo. |
-| `punto_interior()`, `centro_ramal_tee()` | Estimar el punto de recogida. |
-| `calibracion_tablero()` y `posicion()` | Transformar coordenadas de imagen a coordenadas métricas. |
-| `detectar()` | Consolidar una observación de la pieza. |
-| `Vision` | Gestionar los mensajes ROS, la ventana y el estado del detector. |
-
-La [guía técnica de visión](pincher_vision/README.md) incluye las opciones de calibración, entrenamiento de plantillas locales, operación y diagnóstico. Para la ejecución integrada se utiliza el montaje final indicado en la siguiente sección.
-
-## 9. Calibración y localización
-
-### 9.1. Transformación entre píxeles y plano de trabajo
-
-La posición de una pieza en la imagen se expresa en píxeles $(u,v)$. Para ser útil al manipulador, debe transformarse al marco métrico del plano de recogida $(X,Y)$.
-
-Se emplea una homografía $H$ de 3 × 3 determinada por cuatro correspondencias coplanares entre puntos conocidos de la imagen y del tablero:
-
-$$
-\lambda\begin{bmatrix}X\\Y\\1\end{bmatrix}
-=H\begin{bmatrix}u\\v\\1\end{bmatrix}
-$$
-
-Si el producto homogéneo genera $[a,b,c]^T$, el punto cartesiano del plano se obtiene como $X=a/c$, $Y=b/c$. El procedimiento presupone un plano de referencia aproximadamente fijo y no estima profundidad.
-
-### 9.2. Montaje de calibración final
-
-Los parámetros del montaje se conservan en [montaje_655.yaml](pincher_vision/montaje_655.yaml).
-
-| Parámetro | Valor registrado |
-|---|---:|
+| Altura de la cámara | 655 mm |
 | Resolución | 640 × 480 px |
-| Altura de cámara respecto a la superficie | 655 mm |
-| Lado del tablero de referencia | 99 mm |
-| Borde de referencia en X | 25 mm (ajuste del montaje) |
-| Centro de la zona de recogida | (328, 342) px |
-| Radio de la región de recogida | 89 px |
-| Umbral del montaje | 200 |
+| Lado del tablero | 99 mm |
+| Borde de referencia X | 25 mm |
+| Centro de la ROI | (328,342) px |
+| Radio de la ROI | 89 px |
 
-Las cuatro esquinas de imagen, en orden superior izquierda, superior derecha, inferior derecha e inferior izquierda, se relacionan con los puntos siguientes:
+![Tablero utilizado para la calibración geométrica](imagenes/calibracion_tablero.png)
 
-| Punto | u (px) | v (px) | X (mm) | Y (mm) |
+### 9.2. Cálculo de la homografía
+
+La homografía relaciona las coordenadas de la imagen $(u,v)$ con las coordenadas métricas del plano de trabajo $(X,Y)$.
+
+$$
+\begin{bmatrix}
+\tilde X\\
+\tilde Y\\
+w
+\end{bmatrix}
+=
+\begin{bmatrix}
+h_{11}&h_{12}&h_{13}\\
+h_{21}&h_{22}&h_{23}\\
+h_{31}&h_{32}&h_{33}
+\end{bmatrix}
+\begin{bmatrix}
+u\\v\\1
+\end{bmatrix}
+$$
+
+Las coordenadas cartesianas se obtienen mediante:
+
+$$
+X=\frac{\tilde X}{w}
+\qquad
+Y=\frac{\tilde Y}{w}
+$$
+
+La matriz posee nueve elementos, pero está definida salvo un factor de escala distinto de cero. Por tanto, presenta ocho parámetros independientes.
+
+$$
+GDL=9-1=8
+$$
+
+Cada correspondencia entre un punto de la imagen y su posición física aporta dos ecuaciones independientes, asociadas a las coordenadas X e Y.
+
+Por esta razón, cuatro correspondencias en una configuración geométrica no degenerada permiten determinar la homografía.
+
+Las correspondencias utilizadas fueron:
+
+| Punto | u [px] | v [px] | X [mm] | Y [mm] |
 |---|---:|---:|---:|---:|
-| 1 | 269,35 | 306,14 | 124 | 49,5 |
-| 2 | 393,54 | 306,36 | 124 | −49,5 |
-| 3 | 393,78 | 431,39 | 25 | −49,5 |
-| 4 | 269,09 | 432,10 | 25 | 49,5 |
+| P1 | 269.35 | 306.14 | 124 | 49.5 |
+| P2 | 393.54 | 306.36 | 124 | -49.5 |
+| P3 | 393.78 | 431.39 | 25 | -49.5 |
+| P4 | 269.09 | 432.10 | 25 | 49.5 |
 
-El eje +X apunta hacia arriba en la imagen del tablero y +Y hacia la izquierda. El nodo identifica las coordenadas resultantes mediante la etiqueta `baseFija_link`. La región circular define dónde se aceptan puntos candidatos; parte de esta región queda fuera del cuadrilátero de calibración, por lo cual es importante comprobar el error de extrapolación en sus bordes.
+La matriz se calcula mediante la función de OpenCV:
 
-![Fotografía cenital del tablero de 99 mm con cuatro esquinas, ejes X e Y, círculo de recogida y dimensiones](imagenes/calibracion_tablero.png)
+```python
+H = cv2.getPerspectiveTransform(
+    puntos_imagen,
+    puntos_fisicos
+)
+```
 
-*Figura 15. Incorporar la imagen real utilizada para tomar las referencias, con las cuatro correspondencias y la altura de montaje.*
+![Correspondencias entre el plano de imagen y el plano físico](imagenes/homografia_calibracion.png)
 
-### 9.3. Altura, orientación y compensaciones
+### 9.3. Integración con el manipulador
 
-La cámara individual sólo determina la proyección XY mediante el modelo planar. La altura Z de recogida y la inclinación de la ventosa se parametrizan en el Teach Pendant. La interfaz ofrece compensaciones X, Y y Z para ajustar el objetivo según el montaje; la compensación Z se aplica a la altura de recogida y no desplaza automáticamente las demás alturas del recorrido.
+Las coordenadas métricas obtenidas se publican con la referencia `baseFija_link` y se reciben desde el Teach Pendant.
 
-El marco de visión está identificado como `baseFija_link`; el plan utiliza la base derivada del URDF del Teach Pendant. La compatibilidad métrica, sentido de ejes, cero y TCP entre estas referencias debe confirmarse físicamente. Las compensaciones no sustituyen una calibración completa o una transformación rígida verificada.
+La cámara convencional permite estimar la posición planar XY,pero no mide directamente la profundidad de las piezas.
 
-Se requiere repetir la calibración si la cámara se desplaza, cambia la mesa, el zoom, la altura o las condiciones geométricas. La homografía no corrige por sí sola la distorsión radial de la lente ni los errores debidos a la altura de la superficie visible de las piezas.
+La coordenada Z y la inclinación de la herramienta se configuran en la rutina de aproximación y recogida del manipulador.
+
+```mermaid
+flowchart LR
+    A["Punto de recogida en píxeles"] --> B["Homografía"]
+    B --> C["Coordenadas X, Y"]
+    C --> D["Pose cartesiana objetivo"]
+    E["Altura Z configurada"] --> D
+    F["Inclinación de la ventosa"] --> D
+    D --> G["Cinemática inversa"]
+    G --> H["Planificación de trayectoria"]
+```
+
+La correspondencia entre la referencia de visión y la base del modelo utilizado por el Teach Pendant debe comprobarse
+experimentalmente antes de ejecutar movimientos físicos.
+
+### 9.4. Limitaciones y oportunidades de mejora
+
+La implementación depende de la estabilidad del montaje, la iluminación y las condiciones geométricas de las piezas.
+
+Se identificaron las siguientes oportunidades de mejora:
+
+- Implementar una calibración intrínseca para corregir distorsiones ópticas de la cámara.
+- Utilizar más correspondencias para estimar la homografía y puntos independientes para validar su precisión.
+- Compensar los errores de perspectiva asociados a la altura de los accesorios.
+- Mejorar la uniformidad de la iluminación y evaluar métodos de segmentación adaptativa.
+- Delimitar el espacio de recogida considerando el alcance, las restricciones articulares y las posibles colisiones.
+- Evaluar cuantitativamente los errores de clasificación y localización mediante ensayos independientes.
+- Incorporar una matriz de confusión para las pruebas implementadas.
+
+La documentación detallada sobre la configuración, calibración y ejecución independiente del detector se encuentra en la
+[guía técnica del sistema de visión](pincher_vision/README.md).
 
 ## 10. Teach Pendant y gemelo digital
 
