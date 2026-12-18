@@ -68,7 +68,7 @@ El flujo general propuesto en el [enunciado del proyecto](documentacion/Proyecto
 
 ![Diagrama de las cuatro estaciones de la línea y ubicación de P1 en la etapa de clasificación](imagenes/flujo_linea_cuatro_estaciones.png)
 
-*Figura 2. Incorporar el esquema de la línea completa que indique el flujo físico de material y las responsabilidades de cada estación.*
+*Figura 2. Esquema de tareas de las estaciones.*
 
 La línea contempla el modo C de clasificación (receta C0) y el modo E de clasificación con ensamblaje (E1 lineal, E2 en L y E3 en T). La tarea local de P1 corresponde a facilitar la recogida o el preposicionamiento de una pieza reconocida, de manera que pueda ser entregada a la zona de intercambio de la estación.
 
@@ -123,7 +123,7 @@ El P1 es un manipulador serial con cuatro grados de libertad de posicionamiento 
 
 ![Fotografía del manipulador real con flechas que identifiquen la base, hombro, codo, muñeca y ventosa](imagenes/articulaciones_pincher.png)
 
-*Figura 4. Identificar los cuatro ejes activos y el punto central de la herramienta (TCP) sobre el montaje real.*
+*Figura 4. Montaje real con sus articulaciones identificadas.*
 
 ### 4.2. Descripción URDF y Xacro
 
@@ -136,7 +136,7 @@ El Teach Pendant genera el modelo mediante [phantomx_pincher.urdf.xacro](phantom
 
 ![Vista del URDF en RViz con ejes TF del robot, base, articulaciones y TCP en la ventosa](imagenes/urdf_marcos_tf.png)
 
-*Figura 5. Captura del modelo en RViz con los marcos TF visibles. Puede complementarse con el [grafo TF existente](documentacion/TF/frames_2026-12-13_11.50.13.pdf).*
+*Figura 5. Modelo RViz.*
 
 El modelo cinemático de planificación localiza automáticamente el enlace cuyo nombre termina en `end_effector`, recorre sus uniones hasta la base y extrae cuatro articulaciones activas. El modelo analítico independiente usa la referencia `baseFija_link` y el TCP `suction_tcp`. Los nombres y convenciones de ambos modelos no son intercambiables sin comprobar la transformación y la orientación de la herramienta.
 
